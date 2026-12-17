@@ -1,0 +1,1916 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs}
+\usepackage{lmodern,array}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{link}{RGB}{19,67,95}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+  pdftitle={Detection orders under shared binary coarsening},
+  pdfauthor={Anders Houlberg}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\pmset}{\{-1,1\}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\bit}[1]{\texttt{#1}}
+\newcommand{\risk}{\mathcal R}
+\newcommand{\profiles}{\mathcal P_s}
+\linespread{1.05}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\belowcaptionskip}{5pt}
+\AddToHook{cmd/thebibliography/after}{\setlength{\itemsep}{2pt}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\title{\textbf{Detection orders under shared binary coarsening}}
+\author{Anders Houlberg\\[3pt]
+  \small Ainders Math Lab, Copenhagen, Denmark\\
+  \small\href{mailto:anders@ainders.dk}{\texttt{anders@ainders.dk}}\quad
+  \href{https://orcid.org/0009-0001-5943-3957}{ORCID: 0009-0001-5943-3957}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A skew-symmetric integer matrix with zero row sums defines an exponential
+tilt of uniform ordered pairs. Applying the same binary map to both letters
+annihilates the derivative at zero. We classify the first nonvanishing
+orders of the symmetric and antisymmetric discrepancies, allowing infinite
+orders. With absolute entries bounded by $s$, one matrix realizes all
+$s(s+1)$ profiles by varying the balanced map. The minimum alphabet size
+$q_s$ satisfies $q_s=2^{s+1}+2^s/(16\pi s)+O(2^s/s^{3/2})$, with exact
+values $q_1=4$, $q_2=10$, $q_3=18$, and $q_4=34$. Requiring equal
+diagonals on the two highest-order witnesses raises the excess by a factor
+of order $\sqrt{s}$ to $q_s^{=}=2^{s+1}+3\cdot2^s/(4\sqrt{\pi s})+O(2^s/s)$,
+with $q_2^{=}=10$, $q_3^{=}=20$, and $q_4^{=}=36$. Requiring one cell
+discrepancy of a $(2s,\infty)$ witness to equal a nonzero multiple of
+$\tanh^{2s}(\theta/2)$ raises the minimum to $2^{s+2}$ for $s\ge2$. For a
+nonconstant deterministic map on $q$ letters applied to $n\ge2$ coordinates
+with class-size gcd $g$, a nonzero zero-line-sum table that is fully blind
+exists iff $g>1$, with minimum support $2(q/g)^n$.
+
+\medskip
+\noindent\textbf{Keywords}\quad Binary coarsening, contingency tables, local testing,
+Krawtchouk polynomials.\\
+\textbf{MSC 2020}\quad 62R01, 62F05, 05B20, 62B05.
+\end{abstract}
+
+\section{The observation problem and main results}
+
+Consider a sensor that records the state of a device before and after
+an intervention. The paired readings would fill a square contingency
+table, but the sensor transmits only whether each state belongs to a
+chosen alert set. It uses the same set for both readings. A count of
+alerts merges transitions into and out of the set, while the ordered
+bits distinguish them. With the interaction between states held fixed,
+can changing the alert set alone control how soon these two signals
+become detectable? We ask for the smallest number $q_s$ of states on
+which one interaction of score bound $s$ can realize every admissible
+pair of local testing orders by varying a balanced alert set.
+
+Let $\mathcal A$ have $q$ letters. For an integer $s\ge1$ call a matrix
+$W$ on $\mathcal A$ \emph{admissible} if its entries are integers,
+$W^\top=-W$, $W\ind=0$ and $|W_{ij}|\le s$. The ordered pair $(L,R)$
+has law
+\[
+  \Pr_\theta(L=i,R=j)=\frac{\exp(\theta W_{ij})}{Z(\theta)},
+  \qquad Z(\theta)=\sum_{i,j}\exp(\theta W_{ij}),\qquad \theta\in\R .
+\]
+The null $\theta=0$ is uniform. A \emph{selector} is a deterministic
+map $f:\mathcal A\to\pmset$ taking each value $q/2$ times. Write
+$Q_\theta^f$ for the law of $(f(L),f(R))$ and suppress $f$ when clear.
+Thus $Q_0(a,b)=1/4$. We also write the labels as bits, with $1$ denoting
+$+1$ and $0$ denoting $-1$.
+
+Transposition of the input sends $\theta$ to $-\theta$. The two parts of
+the observed discrepancy are therefore
+\[
+  E_\theta=\tfrac12(Q_\theta+Q_\theta^\top)-Q_0,\qquad
+  O_\theta=\tfrac12(Q_\theta-Q_\theta^\top).
+\]
+The \emph{profile} $(e,o)$ consists of their orders of vanishing at zero.
+For an analytic vector this means the least degree with a nonzero vector
+coefficient, with order $\infty$ for the zero function. The ordered pair
+has detection order $\min(e,o)$. Counting the plus signs retains both
+diagonals and adds the mixed cells, so its order is exactly $e$.
+The difference $Q_\theta-Q_{-\theta}=2O_\theta$ has order $o$.
+A profile $(\infty,\infty)$ means that the output law stays at the null
+for every real parameter. We call this \emph{full blindness}.
+
+\begin{theorem}[Simultaneous realization]\label{th:profiles}
+For every admissible matrix, a shared stochastic binary channel applied with conditionally
+independent randomizations gives zero first derivative at the null.
+Across all admissible matrices and balanced selectors the set of profiles is
+\[
+ \profiles=\bigl(\{2d:1\le d\le s\}\cup\{\infty\}\bigr)\times
+             \bigl(\{2i+1:1\le i<s\}\cup\{\infty\}\bigr).
+\]
+For each $s\ge2$ there is one admissible matrix on $4\cdot2^s$ letters
+with selectors realizing all $s(s+1)$ profiles. Put $x=x(\theta)=
+\tanh(\theta/2)$ and $\sigma=(-1)^{e/2}$ for finite $e$. The selected
+laws are exactly
+\begin{equation}\label{eq:law}
+ Q_\theta(a,b)=\frac14\left[1+\frac14\sigma ab\,x^e
+                                  +\frac18(a-b)x^o\right],
+ \qquad a,b\in\pmset .
+\end{equation}
+Terms with infinite exponent are omitted throughout.
+For $s=1$ the oriented four-cycle gives the two profiles, with the
+coefficient $1/4$ of $\sigma ab\,x^e$ inside the brackets replaced by $1$.
+\end{theorem}
+
+Call a matrix \emph{simultaneous} if it admits a selector for each profile
+in $\profiles$. Let $q_s$ be the minimum size of such a matrix. We do
+not impose the functional form \eqref{eq:law} in defining $q_s$.
+A selector has \emph{equal diagonals} if $Q_\theta(+,+)=Q_\theta(-,-)$
+for every $\theta$. For $s\ge2$, let $q_s^{=}$ denote the minimum when
+the witnesses for $(2s,\infty)$ and $(2s,2s-1)$ must each have equal
+diagonals, and let $q_s^{\mathrm{all}=}$ denote the minimum when all
+$s(s+1)$ witnessing selectors must have equal diagonals.
+
+\begin{theorem}[Alphabet size]\label{th:size}
+Write $M=2^s$. Then $q_1=4$,
+\[
+ q_2=q_2^{=}=q_2^{\mathrm{all}=}=10,\qquad
+ q_3=18<20=q_3^{=}=q_3^{\mathrm{all}=},\qquad
+ q_4=34<36=q_4^{=}=q_4^{\mathrm{all}=},
+\]
+and uniformly
+\[
+  2M+2\le q_s\le 3M\quad(s\ge2),\qquad
+  2M+4\le q_s^{=}\le q_s^{\mathrm{all}=}\quad(s\ge3).
+\]
+As $s\to\infty$, for either choice $u_s\in\{q_s^{=},q_s^{\mathrm{all}=}\}$ we have
+\begin{equation}\label{eq:asymp}
+ q_s = 2M + \frac{M}{16\pi s} + O\!\left(\frac{M}{s^{3/2}}\right),
+ \qquad
+ u_s = 2M + \frac{3M}{4\sqrt{\pi s}} + O\!\left(\frac{M}{s}\right).
+\end{equation}
+In particular, $q_s/M\to 2$, $s(q_s/M-2)\to 1/(16\pi)$, and
+$\sqrt{\pi s}(q_s^{=}/M-2)\to 3/4$ (with the same limit for
+$q_s^{\mathrm{all}=}$). Moreover, the lower bound for $q_s$ holds with a
+sharper one-sided error for every $s\ge3$:
+$q_s\ge 2M + M/(16\pi s) - 2M/s^2$.
+
+For $s\ge2$, suppose a selector of profile $(2s,\infty)$ on a
+simultaneous matrix has even one cell satisfying
+\[
+ Q_\theta(a,b)-\tfrac14=c\,x(\theta)^{2s}
+ \quad\text{for all $\theta$, with a constant $c\ne0$.}
+\]
+Then $4M$ is the exact minimum alphabet size under this additional condition.
+\end{theorem}
+
+The minima coincide at $s=2$. We have $q_s<q_s^{=}$ at $s=3,4$ and for
+all sufficiently large $s$. For every $s\ge3$ the equal-diagonal condition
+excludes alphabet size $2M+2$. Asymptotically it increases the excess
+over $2M$ by a factor of order $\sqrt{s}$. Prescribing
+an exact power curve in one cell raises the leading constant from $2$ to $4$.
+
+The next result reverses the quantifiers. Fix the map and ask whether
+some nonzero score table can be fully blind. Here we allow $n\ge2$
+coordinates, arbitrary real scores $w:\mathcal A^n\to\R$ and a
+deterministic map $f$ with $r\ge2$ nonempty classes. Under the null
+$X$ is uniform on $\mathcal A^n$ and the tilt weights a word by
+$\exp(\theta w(X))$. Observe either the ordered word
+$Y=(f(X_1),\ldots,f(X_n))$ or its vector of counts, retaining the names
+of the classes. A \emph{line sum} sums over one coordinate with all
+other letters fixed.
+
+Let $I$ be the lattice of integer tables with zero line sums such that
+\[
+  \sum_{x\in\mathcal A^n}w(x)\prod_{i=1}^n p(x_i)=0
+  \quad\text{for every }p:\mathcal A\to[0,1].
+\]
+This is linear invisibility under every shared stochastic binary channel.
+Indeed, expanding any factors $1-p(x_i)$ kills all terms missing a
+coordinate by the line equations. What remains is the displayed
+contraction up to sign. It is the derivative of the all-plus probability
+multiplied by $q^n$.
+
+\begin{theorem}[Arithmetic threshold for full blindness]\label{th:gcd}
+Let $q,n\ge2$ and let the nonempty class sizes of $f$ be
+$k_1,\ldots,k_r$, with $r\ge2$. Put $g=\gcd(k_1,\ldots,k_r)$.
+For either observation, there exists a nonzero real table with zero
+line sums that is fully blind for $f$ if and only if $g>1$.
+In that case the minimum support size is
+\[
+              2(q/g)^n .
+\]
+A single table in $\{-1,0,1\}^{\mathcal A^n}\cap I$ attains this
+minimum for both observations.
+\end{theorem}
+
+In particular, on a prime alphabet every nonconstant binary map detects
+every nonzero zero-line-sum table at some finite order. Necessity in
+Theorem~\ref{th:gcd} combines the finite form of Basu's theorem
+\cite{Basu} with elementary divisibility. The construction in
+Section~\ref{sec:blind} attains the resulting bound while satisfying
+all line equations and the additional stochastic contractions.
+
+\subsection*{Connections with earlier work}
+Fixing all margins obtained by summing out one coordinate gives the
+line equations for differences of contingency tables. Their integer
+solutions are moves in the sense of Diaconis and Sturmfels \cite{DS}.
+For the algebraic framework see \cite{Sturmfels,DSS,Sullivant,AHT}.
+Subtable constraints on two-way tables, studied for example by Hara,
+Takemura and Yoshida \cite{HTY}, are especially close to our null
+derivative equations. A selector specifies four subtables. At higher
+orders we compare the sums of successive \emph{entrywise powers} on
+these subtables. We impose no connectivity requirement on nonnegative
+fibers. For background on log-linear models and symmetry in square
+tables see \cite{Lauritzen,Caussinus,Agresti}. Here skew symmetry acts
+on the log weights and interchanges the two signs of the parameter.
+
+Information loss under channels can be quantified through Fisher
+information \cite{BHO}, chi-square contraction \cite{ACT} and minimax
+bounds under privacy constraints \cite{DJW}. In the skew-symmetric pair model, every
+shared binary channel with independent randomizations conditional on
+the input has zero Fisher information at the null.
+Lee and Chesher \cite{LC} and Gu \cite{Gu} study tests when the
+ordinary score vanishes. The order of the first useful derivative
+also affects likelihood inference and confidence regions
+\cite{RCBR,Bottai}. In skew families Hallin and Ley identify singularities \cite{HL12} and
+obtain nonstandard rates, including sixth and eighth roots \cite{HL14}.
+Related identification problems occur in factor and mixture models
+\cite{DR,KS}. Watanabe \cite{Watanabe} develops a broader theory of
+singular models. Here the null and direction of tilt are known. The
+variable is the observation map, and we seek all orders on one fixed
+experiment.
+
+The first surviving polynomial degree also matters in Gaussian
+single-index models \cite{Damian}. In a different observation scheme,
+Krawtchouk expansions describe multinomial approximation \cite{Roos},
+and Shvets \cite{Shvets} studies the loss from retaining a statistic
+of a shuffled histogram. Our asymptotic alphabet problem uses a
+Krawtchouk coefficient norm to count letters. The sample size enters
+only in Sections~\ref{sec:test} and~\ref{sec:swaps}, where we study
+independent pairs and counts taken separately within each pair.
+
+Sections~\ref{sec:realize}--\ref{sec:upper} prove the simultaneous
+realization and alphabet bounds. Section~\ref{sec:blind} treats the
+fixed-map problem. Proposition~\ref{prop:annulus} and
+Corollary~\ref{cor:risk} give the statistical consequences.
+Section~\ref{sec:check} gives open problems and describes the verification material.
+
+\section{Realizing every profile on one matrix}\label{sec:realize}
+
+\subsection{The polynomial test}
+For a shared channel put $p_i=\Pr(+1\mid i)$. The derivatives of
+the four cell probabilities at zero are $q^{-2}u^\top Wv$ with
+$u,v\in\{p,\ind-p\}$. This follows by differentiation since
+$Z'(0)=0$. Skew symmetry gives $p^\top Wp=0$, and the row and
+column sums give the other three zeros. This argument also covers
+deterministic maps of unequal class sizes.
+
+Return to a balanced selector. With $z=\exp\theta$, define the
+level-count polynomials
+\begin{equation}\label{eq:counts}
+ H(z)=\sum_{i,j}z^{s+W_{ij}},\qquad B(z)=H(z)/4,\qquad
+ C^f_{ab}(z)=\sum_{\substack{f(i)=a\\ f(j)=b}}z^{s+W_{ij}} .
+\end{equation}
+The probability of a cell is $C^f_{ab}/H$. The same denominator works
+for the transposed cell. In particular, with $\ord_1$ denoting
+multiplicity at $z=1$ and $\ord_1 0=\infty$,
+\begin{equation}\label{eq:orders}
+ e=\min_{a\in\pmset}\ord_1(C^f_{aa}-B),\qquad
+ o=\ord_1 D_f,\qquad D_f=C^f_{+-}-C^f_{-+}.
+\end{equation}
+Indeed, the two diagonal cells are even in $\theta$ and determine the
+sum of the mixed cells. Their difference from the null thus determines
+the even order. The only possible odd change is the mixed difference.
+Now $H(1)=q^2$ and $z-1\sim\theta$. Both numerators in
+\eqref{eq:orders} have degree at most $2s$. Together with the zero
+derivative and the indicated parities this proves the exclusions in
+Theorem~\ref{th:profiles}. In particular a missing part vanishes
+identically.
+
+One can equivalently test multiplicity using power sums. For any
+polynomial $\sum_j c_j z^j$, substitution of $e^\theta$ gives
+derivatives $\sum_j c_j j^k$ at zero. Translating all exponents by
+$-s$ leaves the first nonzero degree unchanged by the binomial theorem.
+This is the classical equal-powers criterion
+\cite[Ch.~11, Thm.~1]{Borwein}. See also \cite{AT,BM} for related
+problems with prescribed vanishing. Here the coefficients of several
+polynomials must be realized as counts on intersecting rectangles of
+a single square.
+
+\subsection{A square of binary characters}
+Assume $s\ge2$ and put $G=\F_2^s$. For $A\subseteq\{1,\ldots,s\}$
+write $\chi_A(u)=(-1)^{\sum_{j\in A}u_j}$, abbreviating a singleton
+by $\chi_j$. All vector additions below are over $\F_2$.
+Fix the binary matrix $\Lambda$ with \emph{exact} row supports
+\[
+  \supp \Lambda_{i,\cdot}=\{1,\ldots,i-1\}\cup\{i+1\}\quad(1\le i<s),
+  \qquad \supp \Lambda_{s,\cdot}=\{1\}.
+\]
+Every row is nonempty and avoids its diagonal. For $s=2$ this
+interchanges the two coordinates.
+
+Index a square by $(u,v)\in G^2$ and change coordinates by
+\[
+   u=U+\Lambda(U+V),\qquad v=V+\Lambda(U+V).
+\]
+Since $D=u+v=U+V$, this map is its own inverse and commutes with
+interchange. Define
+\begin{equation}\label{eq:square}
+ W_0(u,v)=|V|-|U|=\tfrac12\sum_{j=1}^s
+                 \bigl(\chi_j(U)-\chi_j(V)\bigr),
+\end{equation}
+where $|U|$ counts set bits. The score is skew, integral and bounded
+in magnitude by $s$. Under the uniform law, conditional on $u$,
+$D$ is uniform. The linear parts of $U_j$ and $V_j$ in $D$ are row
+$j$ of $\Lambda$ and that row plus the $j$th unit vector. Both are nonzero,
+so each sign in \eqref{eq:square} has conditional mean zero. The same
+holds given $v$. Thus the square has zero line sums.
+
+Tilting by $W_0$ makes the $2s$ primitive signs independent with means
+$x$ on $U$ and $-x$ on $V$. This follows by factoring the weight in
+\eqref{eq:square}. The two character identities we need are
+\begin{align}
+  \E_\theta[\chi_A(u)\chi_A(v)]&=(-1)^{|A|}x^{2|A|},
+                                                    \label{eq:charE}\\
+  \E_\theta\chi_i(u)&=(-1)^i x^{2i+1},\qquad
+  \E_\theta\chi_i(v)=-(-1)^i x^{2i+1}\quad(1\le i<s).
+                                                    \label{eq:charO}
+\end{align}
+For the product use $u+v=U+V$. For the single character, row $i$
+contributes $i$ independent pairs of signs, each of mean product
+$-x^2$. The remaining sign comes from coordinate $i$, disjoint from
+these pairs. This use of products of independent signs is the usual
+character calculus on the cube~\cite{OD}.
+
+\subsection{Separating the two orders}
+Use four copies of $G$. A letter is $(T,b,u)$, where $T\in\{E,O\}$
+and $b\in\F_2$. For a second letter $(T',c,v)$ set the score equal to
+$W_0(u',v')$. With $\mathbf e_1$ the first unit vector, $\boldsymbol j$
+the all-ones vector and $\lor$ Boolean OR, put
+\[
+ (u',v')=\begin{cases}
+ (u+c\mathbf e_1,v+b\mathbf e_1) & T=T'=E,\\
+ (u+(b\lor c)\boldsymbol j,v+(b\lor c)\boldsymbol j) & T=T'=O,\\
+ (u,v) & T\ne T'.
+ \end{cases}
+\]
+Interchanging letters interchanges the translated arguments. Each
+block with fixed types and bits permutes rows and columns of $W_0$,
+so the full score is admissible. All sixteen blocks have the same
+partition function. The types and bits remain independent fair choices
+under the tilt, independent of the translated pair $(u',v')$.
+
+For a requested profile use the selector
+\[
+ f(T,b,u)=\begin{cases}
+ (-1)^b\chi_{\{1,\ldots,d\}}(u) & T=E,\ e=2d,\\
+ (-1)^{b+i}\chi_i(u) & T=O,\ o=2i+1,\\
+ (-1)^b & \text{otherwise}.
+ \end{cases}
+\]
+Flipping $b$ proves balance. Write $F_L=f(L)$ and $F_R=f(R)$.
+On unlike types the two free bits kill both individual means and
+the product mean. On equal types with infinite requested order the
+labels are simply two independent fair signs.
+
+For a finite even order, on $E,E$ the prefix contains coordinate 1.
+In translated coordinates both labels acquire the factor $(-1)^{b+c}$.
+Their means vanish and the product has mean $\sigma x^e$ by
+\eqref{eq:charE}. For a finite odd order, on $O,O$ the two residual
+signs after removing $(-1)^i$ and the translated characters are
+\[
+       (+,+),\quad(-,+),\quad(+,-),\quad(+,+)
+       \qquad\text{for }bc=00,01,10,11 .
+\]
+Each sign has mean $1/2$ and their product has mean zero. Equation
+\eqref{eq:charO} therefore gives conditional means $x^o/2$ and
+$-x^o/2$. Weighting each equal-type event by $1/4$ yields
+\[
+ \E_\theta F_L=x^o/8,\qquad \E_\theta F_R=-x^o/8,\qquad
+ \E_\theta(F_L F_R)=\sigma x^e/4 .
+\]
+Expanding $\E_\theta[(1+aF_L)(1+bF_R)]/4$ proves \eqref{eq:law}.
+The two nonconstant vectors there are respectively symmetric and
+antisymmetric. Since $x\sim\theta/2$, the indicated orders are exact.
+
+\subsection{The four-cycle and a census}
+For $s=1$, put $+1$ on the forward arcs of a directed four-cycle,
+$-1$ on their reverses and zero elsewhere. For the consecutive split
+\bit{0011} each cell has one score of each sign and two zeros.
+For \bit{0101} the diagonal cells have only zeros, and each mixed
+cell has two scores of each sign. The alternating law is
+$(1-abx^2)/4$ since $x^2=(\cosh\theta-1)/(\cosh\theta+1)$.
+This completes the proof of Theorem~\ref{th:profiles}. A skew square
+on two letters with zero row sums is zero, proving $q_1=4$ as well.
+
+At $s=2$ we can compare the six constructed selectors with the entire
+population of $\binom{16}{8}=12{,}870$ balanced maps. Order the letters
+first by type $E,O$, then by bit $0,1$, then by $u$ in increasing
+binary integer order with coordinate 1 least significant. Complements
+are counted separately. The last column of Table~\ref{tab:census}
+gives the constructed selectors.
+
+\begin{table}[htbp]
+\centering
+\caption{Balanced maps on the sixteen-letter square for $s=2$.}
+\label{tab:census}
+\begin{tabular}{@{}cccrl@{}}
+\toprule
+$e$ & $o$ & Pair order & Maps & Selector\\
+\midrule
+$\infty$ & $\infty$ & $\infty$ & 94 & \bit{1111000011110000}\\
+$\infty$ & 3 & 3 & 300 & \bit{1111000001011010}\\
+2 & $\infty$ & 2 & 1280 & \bit{1010010111110000}\\
+2 & 3 & 2 & 11148 & \bit{1010010101011010}\\
+4 & $\infty$ & 4 & 24 & \bit{1001011011110000}\\
+4 & 3 & 3 & 24 & \bit{1001011001011010}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For each eight-element subset one forms the four histograms in
+\eqref{eq:counts} and applies \eqref{eq:orders}. In the second row
+pooling removes the entire signal. In the last row it raises the
+order from three to four. The most frequent profile, $(2,3)$, allows
+detection before the sign of the tilt can be distinguished.
+
+\section{How simultaneous profiles force a large alphabet}\label{sec:lower}
+
+Throughout Sections~\ref{sec:lower} and~\ref{sec:upper} let $s\ge2$,
+$M=2^s$ and $m=q/2$. We use the polynomials
+\[
+  H_k(z)=(z-1)^k(z+1)^{2s-k}\quad(0\le k\le2s),\qquad H_\infty=0,
+  \qquad P=H_0,\quad K=H_{2s}.
+\]
+Thus $P(1)=M^2$, $K(-1)=M^2$ and $H_k/P=x^k$ for finite $k$.
+Write $\|A\|_1$ for the sum of the absolute coefficients of $A$.
+All polynomial inequalities below are coefficientwise unless an
+evaluation point is specified.
+
+\subsection{Three necessary selectors}
+Choose selectors on the same matrix for $(\infty,\infty)$,
+$(2s,\infty)$ and $(2s,2s-1)$, denoting the last two by $f$ and $f'$.
+The blind selector forces $B=H/4$ to be an integer polynomial because
+each of its four cells has histogram $B$. For $f$ the mixed cells
+agree and every discrepancy has multiplicity at least $2s$ at one.
+The degree bound and monicity give
+\begin{equation}\label{eq:multiples}
+      C^f_{ab}=B+k_{ab}K,\qquad k_{ab}\in\Z,\qquad
+      \sum_{a,b}k_{ab}=0 .
+\end{equation}
+Some multiplier is positive and some negative, since the even order
+is finite. The coefficient of $z^j$ in $K$ is $(-1)^j\binom{2s}{j}$.
+For even $j$ apply nonnegativity in a cell with negative multiplier,
+and for odd $j$ use a positive multiplier. This proves
+\begin{equation}\label{eq:mass}
+          B\ge P,\qquad \Delta:=B(1)-P(1)=m^2-M^2\ge0 .
+\end{equation}
+For $f'$ the same degree argument on the diagonals gives
+$C^{f'}_{aa}=B+\ell_a K$, with integral $\ell_a$ and at least one
+$\ell_a\ne0$. For its mixed difference we have
+\[
+   z^{2s}D_{f'}(1/z)=-D_{f'}(z).
+\]
+Indeed transposition reflects each exponent about $s$. Thus $D_{f'}(-1)=0$.
+Its order $2s-1$ at one exhausts the remaining degree, so
+\begin{equation}\label{eq:oddfactor}
+      D_{f'}=\kappa H_{2s-1},\qquad \kappa\in\Z\setminus\{0\},\qquad
+      \|D_{f'}\|_1=|\kappa|T,\quad T=\binom{2s}{s}.
+\end{equation}
+To see the last equality, the absolute coefficients of
+$(z+1)(z-1)^{2s-1}$ are the absolute consecutive differences in
+binomial row $2s-1$, with a zero appended at each end. Summing up to
+the maximum and down again gives $2\binom{2s-1}{s-1}=T$.
+
+\subsection{Distance between the selectors}
+We show the following finite inequalities, which also exclude equality
+in \eqref{eq:mass}.
+\begin{equation}\label{eq:finitebounds}
+        T^2\le4q^2\Delta,\qquad
+        T\le4\Delta\quad\text{if both selectors have equal diagonals}.
+\end{equation}
+Reverse the signs of $f$ if necessary so that its Hamming distance $h$
+from $f'$ is at most $q/2$. Write $F_a=f^{-1}(a)$ and $F'_c=\{i:f'(i)=c\}$.
+By balance, the two aligned intersections have size $m-h/2$, and the
+two remaining intersections have size $h/2$.
+
+Evaluation at $-1$ counts signs $(-1)^{s+W_{ij}}$ in a rectangle.
+When comparing sums over two rectangles of size $m^2$, all terms
+in the intersection cancel. Hence
+\begin{equation}\label{eq:intersection}
+ |C^f_{ab}(-1)-C^{f'}_{cc}(-1)|
+   \le 2m^2-2|F_a\cap F'_c|\,|F_b\cap F'_c|.
+\end{equation}
+Choose a nonzero $\ell_c$ and a $k_{ab}$ of opposite sign. The left
+side is at least $2M^2$ by \eqref{eq:multiples}. As every intersection
+has size at least $h/2$, we obtain
+\begin{equation}\label{eq:hupper}
+                         h^2\le4\Delta .
+\end{equation}
+In particular $\Delta=0$ would force $f=f'$, contradicting their
+different odd orders. Since $q$ is even this proves $q\ge2M+2$.
+This strict inequality needs only a nonzero mixed difference for $f'$.
+
+Next we prove $T\le qh$. If an aligned diagonal histogram differs,
+use $a=b=c$ in \eqref{eq:intersection} for that diagonal. Its
+multipliers differ by a nonzero integer, whence
+\[
+     T\le M^2\le 2m^2-2(m-h/2)^2=qh-h^2/2 .
+\]
+Otherwise both aligned diagonals agree. The mixed cells of $f'$ then
+sum to $2C^f_{+-}$, so their difference has even coefficients.
+In \eqref{eq:oddfactor} this gives $|\kappa|\ge2$. The signed mixed-cell
+indicator for a selector $u$ on $(i,j)$ is $(u(i)-u(j))/2$. Since
+$D_f=0$, grouping the difference of these indicators by score gives
+\[
+ 2T\le\|D_{f'}-D_f\|_1
+ \le\tfrac12\sum_{i,j}\bigl(|f'(i)-f(i)|+|f'(j)-f(j)|\bigr)=2qh .
+\]
+In either case $T\le qh$. Squaring and using \eqref{eq:hupper} proves
+the first bound in \eqref{eq:finitebounds}.
+
+\subsection{Equal diagonals and sharp lower bounds}
+From the first inequality in \eqref{eq:finitebounds}, $q-2M=4\Delta/(q+2M)$
+gives $q-2M\ge T^2/[q^2(q+2M)]$. Combining Stirling's estimate
+$T=M^2(\pi s)^{-1/2}(1+O(s^{-1}))$ with $q=2M+O(M/s)$ (from
+Section~\ref{sec:exactunrestricted}) immediately yields the sharp unrestricted
+lower constant $1/(16\pi)$. For the explicit bound put $z=q_s/M-2$.
+The Wallis bound $(T/M^2)^2\ge1/[\pi(s+1)]$ gives
+$z(2+z)^2(4+z)\ge 1/[\pi(s+1)]$. If $z<1/(16\pi s)$,
+using $(1+t)^{-1}\ge 1-t$ for $t\ge0$ yields
+$z\ge (1-1/s-5z/4)/(16\pi s)\ge 1/(16\pi s)-2/s^2$.
+Otherwise the claimed bound is immediate.
+
+Under the equal-diagonal assumption on $u=f,f'$, write $k_u$ for the common
+nonzero diagonal multiplier of $u$. Its two mixed histograms sum to
+$2B-2k_u K$. Put $A_{ij}=(-1)^{s+W_{ij}}$. Weighting the four cells by the
+product of their labels yields
+\[
+       u^\top A u=4 k_u M^2 .
+\]
+Choose $\epsilon_u=\operatorname{sign}(k_u)$. The sign array $A$ and
+$\epsilon_u uu^\top$ disagree on at most $(q^2-4M^2)/2=2\Delta$ ordered
+entries. The two signed outer products therefore differ on at most $4\Delta$
+entries. If their prefactors agree, the distance is $2h(q-h)$. If they differ,
+the distance is $q^2-2h(q-h)\ge2h(q-h)$. Thus
+\[
+                  T\le qh\le 2h(q-h)\le4\Delta ,
+\]
+giving the second bound in \eqref{eq:finitebounds}.
+
+\paragraph{The size $2M+2$ is impossible for every $s\ge9$.}
+Let $q=2M+2$, so $m=M+1$ and $\Delta=2M+1$. The first inequality in
+\eqref{eq:finitebounds} fails at $s=11$. When $s$ increases by one, $T$ grows
+by the factor $4-2/(s+1)>2\sqrt2$ and $2q\sqrt\Delta$ by less than $2\sqrt2$,
+so it fails for every $s\ge11$. At $s=10$ we use that $h$ is an integer.
+Indeed $h^2\le4\Delta=8196$ gives $h\le90$, contradicting
+$184756=T\le qh\le184500$.
+
+Let $s=9$, so that $M=512$, $m=513$, $\Delta=1025$ and $T=48620$. Orient $f$
+as above. Since $h^2\le4\Delta$ we have $h\le64$ and $qh<M^2$, so both aligned
+diagonals agree across $f$ and $f'$ by \eqref{eq:intersection}. The two
+diagonals of $f$ differ, since otherwise both selectors would have equal
+diagonals and $T\le4\Delta$. Put $\beta=B(-1)$. By \eqref{eq:mass},
+$|\beta|\le\Delta$. The sum $C^f_{aa}(-1)=\beta+k_{aa}M^2$ is at most $m^2$ in
+absolute value, so $|k_{aa}|M^2\le m^2+\Delta<2M^2$ and $|k_{aa}|\le1$. The two mixed multipliers of $f$ coincide,
+so $k_{++}+k_{--}$ is even. Hence the diagonal multipliers are $1$ and $-1$.
+Let $F$ be the half with multiplier $1$ for $f$ and $F'$ the half with
+multiplier $-1$ for $f'$. Their labels are opposite after alignment, so
+$|F\cap F'|=r:=h/2$. The entries $(-1)^{s+W_{ij}}$ equal to $-1$ on
+$F\times F$ and those equal to $1$ on $F'\times F'$ number in total
+\[
+  \tfrac12(m^2-\beta-M^2)+\tfrac12(m^2+\beta-M^2)=\Delta .
+\]
+Each of the $r^2$ entries in the common square is counted exactly once. Since
+$W_{ii}=0$, all self-pairs carry the sign $(-1)^s$, so they are all counted in
+one of the two squares, where $m-r$ of them lie outside the common square.
+Thus $r^2+m-r\le\Delta$, that is $r(r-1)\le M=512$, and $r\le23$. This
+contradicts $48620=T\le qh\le1026\cdot46=47196$. Hence $q_s\ge2M+4$ for every
+$s\ge9$. In particular $q_9\ge1028$ and $q_{10}\ge2052$.
+
+\paragraph{The exact $3/4$ equal-diagonal lower bound.}
+Restrict to $m^2<2M^2$ (otherwise $q\ge 2\sqrt{2}M$ already exceeds the
+asymptotic lower bound). Then $|u^\top Au|\le q^2<8M^2$ forces $|k_u|=1$,
+the error count is exactly $2\Delta$, and opposite multipliers would force
+$q^2/2\le q^2-2h(q-h)\le 4\Delta$, impossible for $m^2<2M^2$. Thus $k_f=k_{f'}=k\in\{\pm1\}$
+and $h\le 4\Delta/q$. Moreover $C^{f'}_{+-}+C^{f'}_{-+}=2B-2kK$ is even, so complementing both
+selectors if necessary gives $\kappa=2\lambda$ with integer $\lambda\ge1$
+in \eqref{eq:oddfactor}.
+
+Write $R=B-P\ge0$ (mass $\Delta$), $P_t=\binom{2s}{s+t}$, $\epsilon_t=(-1)^{s+t}$,
+and $v_t=\frac{t}{s}P_t$ for $t>0$. Expanding $H_{2s-1}$ gives
+$[z^{s+t}]H_{2s-1}=\epsilon_t v_t$, $\sum_{t>0}v_t=T/2$, and splitting by the
+parity of $t$ yields
+\begin{equation}\label{eq:vevod}
+ V_{\mathrm{ev}}=\sum_{t>0\ \mathrm{even}}v_t=\frac{T(2s-2)}{4(2s-1)},\qquad
+ V_{\mathrm{od}}=\sum_{t>0\ \mathrm{odd}}v_t=\frac{T(2s)}{4(2s-1)}.
+\end{equation}
+Number the four label regions $(f,f')=(++),(+-),(-+),(--)$ by $1,2,3,4$ of
+sizes $(a,r,r,a)$ with $r=h/2$ and $a=m-r$. Let $w_t$ be the number of
+unordered edges of absolute score $t$ that are mixed under $f$ and internal
+under $f'$ (matching the count internal under $f$ and mixed under $f'$ because
+the mixed totals agree), and let $b_t$ be the number of unordered edges of
+absolute score $t$ between regions $2$ and $3$ (reversing mixed edges). Then
+$\sum_{t\ge0} w_t=L:=h(q-h)/2$ and $\sum_{t\ge0} b_t\le r^2$. For every $t>0$,
+the odd difference $D_{f'}=2\lambda H_{2s-1}$ requires $d_t:=\lambda v_t\le w_t+b_t$.
+
+Split positive scores into $J=\{t>0:k\epsilon_t=+1\}$ and
+$N=\{t>0:k\epsilon_t=-1\}$. On $J$, the mixed baseline $F=B-kK$ satisfies
+$F_t=R_t$, so nonnegativity of both mixed cells of $f'$ forces $R_t\ge d_t$
+and hence $2R_t\ge 2d_t$; since $2F_t=2R_t$ counts unordered mixed edges under
+$f$, we also have $2R_t\ge w_t$ on $J$, and at score zero $F_0=R_0\ge w_0$
+when $k=(-1)^s$. On $N$, the diagonal baseline $I=B+kK$ satisfies
+$I_t=R_t$, so the $2R_t$ unordered internal edges of absolute score $t$ under
+$f$ include all $w_t$ edges becoming mixed under $f'$; hence
+$2R_t\ge w_t\ge d_t-b_t$. At score zero, if $k\ne(-1)^s$ then $I_0=R_0$ must
+accommodate both the $m$ diagonal self-pairs and the $w_0$ newly mixed zero
+edges, giving $R_0\ge m+w_0$. Setting $\ell=m\ind_{k\ne(-1)^s}$,
+$E=\Delta-\ell$, $D=\lambda T/2$, and $D_J=\lambda\sum_{t\in J}v_t$, summing
+over $t$ yields the three sharp inequalities
+\begin{equation}\label{eq:eqdiag_ineq}
+ E\ge L,\qquad L+r^2\ge D,\qquad E+r^2\ge D+D_J.
+\end{equation}
+Since $\lambda\ge1$ and $D_J\ge V_{\mathrm{ev}}$ by \eqref{eq:vevod}, the third inequality gives
+\begin{equation}\label{eq:three_quarters_lb}
+ \Delta\ge \frac{3T}{4}-\frac{T}{4(2s-1)}-\frac{h^2}{4}.
+\end{equation}
+With the upper bound $q_s^{=}=2M+O(M/\sqrt{s})$ from Section~\ref{sec:upper},
+$h\le 4\Delta/q=O(M/\sqrt{s})$, so $\Delta\ge \frac{3}{4}T-O(M^2/s)$ and
+$q_s^{=}-2M=4\Delta/(q_s^{=}+2M)\ge \frac{3M}{4\sqrt{\pi s}}-O(M/s)$, matching Section~\ref{sec:exacteqdiag}.
+
+\paragraph{Universal finite lower bound $q_s^{=}\ge 2M+4$ for $s\ge3$.}
+Suppose $s\ge3$ ($M\ge8$) and $q=2M+2$, so $m=M+1$ and $\Delta=2M+1$.
+Consider the three top-even selectors $f_1,f_2,f_3$ for $(2s,\infty)$,
+$(2s,2s-1)$ and $(2s,2s-3)$, where $f_1,f_2$ have equal diagonals. Let $G$ be
+the simple graph on $\mathcal A$ with edge $\{i,j\}$ iff $W_{ij}$ is odd
+(note $W_{ii}=0$ is even). For any equal-diagonal top selector $u$, $|k_u|=1$
+and the sign $\sigma_u=(-1)^s k_u\in\{\pm1\}$ determines the ideal graph of
+$G$: for $\sigma_u=+1$, $G$ lies at edge distance $\Delta=2M+1$ from the
+complete bipartite graph $K_{m,m}(u)$ (zero diagonal errors); for
+$\sigma_u=-1$, the $q$ diagonal entries already disagree, leaving edge
+distance $M$ from the two-clique graph $K_m\sqcup K_m(u)$.
+
+For two distinct unordered cuts at aligned distance $h\in\{2,4,\dots,m\}$,
+same-type ideals lie at distance $h(q-h)\ge 4M$ and opposite-type ideals at
+distance $\binom{q}{2}-h(q-h)\ge M(M+1)$. Since $2M<4M$ and $3M+1<M(M+1)$
+for $M\ge8$, both $f_1$ and $f_2$ must have $\sigma=+1$ (bipartite ideals
+$B_1,B_2$ at radius $2M+1$), and $h\ge4$ would give $h(q-h)\ge 8M-8>4M+2$;
+hence $h=2$ and $B_1\triangle B_2=K_{2,2M}$.
+
+For the third selector $f_3$ with diagonal multipliers $k_+,k_-$, evaluating
+$C^{f_3}_{aa}=B+k_a K$ at $z=\pm1$ shows that the two halves of $f_3$ differ
+in their unordered internal $G$-edge counts by $|k_+-k_-|M^2/4$. Every
+complete balanced bipartite graph $B_i$ has equal internal edge counts in the
+two halves of any balanced cut. If $k_+\ne k_-$, each $B_i$ must spend at
+least $M^2/4$ of its $2M+1$ error edges internally. For $s\ge4$,
+$M^2/4\ge 4M>2M+1$ is immediate. For $s=3$ ($M=8$), $M^2/4=16$ leaves at most
+one crossing error edge per $B_i$, so $B_1\triangle B_2=K_{2,16}$ would have
+at most two crossing edges in $f_3$, contradicting that every balanced cut of
+$K_{2,2M}$ has at least $2M$ crossing edges. Thus $f_3$ also has equal
+diagonals, hence $\sigma=+1$ and pairwise distance $h=2$ from $f_1$ and $f_2$.
+
+Aligning $f_2,f_3$ to $f_1$ gives three distinct $(M+1)$-sets with pairwise
+intersections of size $M$. Passing to complements if needed, write them as
+$S_i=C\cup\{u_i\}$ with $|C|=M$, three distinct $u_i$, and remainder $R'$ of
+size $M-1$. All six halves share the polynomial $B+(-1)^s K$, so all six
+contain the same number $L_0$ of internal $G$-edges. Since $2L_0\le 2M+1$,
+$L_0\le M$ and cut $i$ has $2M+1-2L_0$ missing crossing edges. Each $u_j$
+($j\ne i$) has at most $L_0$ neighbors in $C$, accounting for at least
+$2(M-L_0)$ missing crossing edges between $C$ and $\{u_j:j\ne i\}$. At most
+one further crossing edge can be missing, so every $u_i$ has at least $M-2$
+neighbors in $R'$. Inside $S_1^c=R'\cup\{u_2,u_3\}$ this produces at least
+$2(M-2)$ internal edges, contradicting $2(M-2)\le L_0\le M$ for $M\ge8$.
+Thus $q=2M+2$ is impossible and $q_s^{=}\ge 2M+4$ for every $s\ge3$.
+
+\subsection{Rigidity of an exact power}
+Take $f$ to be the witness in the last assertion of
+Theorem~\ref{th:size}. In the specified cell the law and
+\eqref{eq:multiples} give the polynomial identity
+\[
+              k_{ab}K(z)P(z)=cK(z)H(z).
+\]
+It holds first for $z>0$ and hence identically. Cancelling $K$ gives
+$H=\lambda P$. Since $B$ has integer coefficients and $P$ is monic,
+$\lambda/4$ is a positive integer. Evaluating at one shows that
+$(q/(2M))^2=\lambda/4$. A rational number whose square is an integer
+has denominator one in lowest terms. Thus $q$ is a multiple of $2M$,
+and strictness forces $q\ge4M$. Theorem~\ref{th:profiles} attains
+this value. A leading Taylor coefficient alone would give no such
+polynomial identity.
+
+\section{Smaller alphabets when only the orders are prescribed}\label{sec:upper}
+
+We first give an elementary $3M$ construction for all $s\ge2$, then
+establish all exact small minima through $s=4$ ($q_2=q_2^{=}=10$,
+$q_3=18<20=q_3^{=}$, and $q_4=34<36=q_4^{=}$). Next we replace the odd
+part by packed zero-sum score lists to reach $2M+O(M/\sqrt{s})$, and
+finally determine both exact second-order constants: $1/(16\pi)$ without
+diagonal restriction and $3/4$ under equal diagonals.
+
+\subsection{Three copies of the cube}
+Retain the two $E$ copies of Section~\ref{sec:realize}, with their
+square and selectors, and take a single copy $O=G$. Put zero on
+$O\times O$. The rectangle $O\times E$ has the same entries for both
+$E$ bits. Set $E\times O$ equal to its negative transpose.
+
+To index the rectangle against one $E$ copy, use $2s-1$ bits
+$t_1,\ldots,t_{2s-1}$ and a spare bit $r$. Group the $t$ bits into
+the first triple and consecutive pairs thereafter. Let
+$k_1<\cdots<k_s$ be the indices left after deleting the initial index
+in each group. Define the row $u$ and column $v$ by
+\[
+ u_i=t_1+\cdots+t_{2i+1}\quad(1\le i<s),\qquad u_s=r,\qquad
+ v_j=t_{k_j}+t_1\quad(1\le j\le s).
+\]
+This linear change is bijective. In its kernel $r=0$ and each retained
+bit equals $t_1$. The sum of the first triple is then $t_1=0$.
+Successive differences of prefix sums force the initial bit of each
+remaining pair to vanish as well. The argument includes the case of
+a single triple.
+
+Use the score
+\[
+ W(u,(b,v))=(-1)^{t_1}+\tfrac12\sum_{j=2}^{2s-1}(-1)^{t_j}.
+\]
+The number of half-weight signs is even, so the score is integral
+and has magnitude at most $s$. No score bit $t_j$ lies in the span of
+the $u$ coordinates, since their $t$-supports are unions of entire
+groups. The spare bit $r=u_s$ is unused in the score. The span of the
+$v$ coordinates has only even weights. Under the null a linear form
+outside the conditioning span is fair on every fiber, by translation by a kernel
+vector on which the form is one. Hence all row and column sums vanish.
+
+On $O$ choose $\chi_i(u)$ for $o=2i+1$ and $\chi_s(u)$ for $o=\infty$.
+Both sectors are balanced separately. In the rectangle the tilted
+$t$ signs are independent with means $\tanh\theta,x,\ldots,x$.
+The $O$ mean is $\tanh\theta\,x^{2i}$ for finite $o$, and zero
+otherwise. The free bit $b$ cancels the $E$ mean and the product.
+The reverse rectangle gives the opposite $O$ mean in the second
+coordinate.
+
+The mean weights per entry in $E\times E$, a cross rectangle and
+$O\times O$ are, respectively,
+\[
+ Z_E=\cosh(\theta/2)^{2s},\qquad
+ Z_C=\cosh\theta\,\cosh(\theta/2)^{2s-2},\qquad 1.
+\]
+The four sector sizes are in proportion $4:2:2:1$, in the order
+$EE,OE,EO,OO$. Divide their total weight by $Z_E$ and use
+$Z_C/Z_E=1+x^2$, $1/Z_E=(1-x^2)^s$ and $\tanh\theta=2x/(1+x^2)$.
+The $EE$ product mean from Section~\ref{sec:realize} and the two
+cross means give
+\begin{equation}\label{eq:three}
+ Q_\theta(a,b)=\frac14\left[1+
+ \frac{4\{\sigma ab\,x^e+(a-b)x^o\}}{8+4x^2+(1-x^2)^s}\right].
+\end{equation}
+The denominator in \eqref{eq:three} is even and positive. Thus $3M$ letters
+suffice, with equal diagonals for every selected profile.
+
+\subsection{The minimum for five score levels}\label{sec:ten}
+The lower bound gives $q_2\ge10$. To prove equality take
+\[
+W_{10}=\begin{pmatrix}
+0&-1&0&0&1&1&-1&-1&1&0\\
+1&0&2&-1&0&1&1&-1&-1&-2\\
+0&-2&0&0&0&-1&2&0&0&1\\
+0&1&0&0&-2&0&0&1&0&0\\
+-1&0&0&2&0&2&-2&0&-1&0\\
+-1&-1&1&0&-2&0&1&1&1&0\\
+1&-1&-2&0&2&-1&0&1&0&0\\
+1&1&0&-1&0&-1&-1&0&2&-1\\
+-1&1&0&0&1&-1&0&-2&0&2\\
+0&2&-1&0&0&0&0&1&-2&0
+\end{pmatrix}.
+\]
+It is skew with zero row sums. Its counts in score order
+$-2,-1,0,1,2$ are $(8,20,44,20,8)$. For a balanced bit string in the
+displayed letter order set
+\[
+ \mathcal M_j(ab)=4\sum_{\substack{f(i)=a\\ f(k)=b}} W_{ik}^j
+                       -\sum_{i,k}W_{ik}^j,\qquad W=W_{10}.
+\]
+Here $ab$ denotes concatenation and the zeroth power is the constant
+one. The vectors $\mathcal M_0,\mathcal M_1$ vanish. The partition function is even,
+so in each parity the first nonzero vector gives the order. The degree
+cap is four, and $\mathcal M_3$ has the form $(0,t,-t,0)$ in cell order
+$00,01,10,11$. Table~\ref{tab:ten} therefore certifies all six profiles.
+A zero in a vector column denotes the zero vector.
+
+\begin{table}[htbp]
+\centering
+\caption{Moment contrasts for six balanced selectors on $W_{10}$.}
+\label{tab:ten}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccrrr@{}}
+\toprule
+$f$ & $e$ & $o$ & $\mathcal M_2$ & $\mathcal M_3(01)$ & $\mathcal M_4$\\
+\midrule
+\bit{1000010111}&2&$\infty$&$(40,-24,-24,8)$&0&$(232,-120,-120,8)$\\
+\bit{1000001111}&2&3&$(16,-8,-8,0)$&$-24$&$(112,-56,-56,0)$\\
+\bit{1100010110}&4&$\infty$&0&0&$(96,0,0,-96)$\\
+\bit{1110000110}&4&3&0&$-24$&$(96,-48,-48,0)$\\
+\bit{1000110011}&$\infty$&$\infty$&0&0&0\\
+\bit{1000100111}&$\infty$&3&0&$-48$&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For example, the last selector has both diagonal histograms equal to
+$(2,5,11,5,2)$. The $01$ histogram is $(3,3,11,7,1)$ and the $10$
+histogram is its reversal. Hence the count is blind while
+\begin{equation}\label{eq:mixed}
+ \lim_{\theta\to0}\frac{Q_\theta(01)-Q_\theta(10)}{\theta^3}
+             =\frac{2(-48)}{4\cdot100\cdot 3!}=-\frac1{25}.
+\end{equation}
+Over all $\binom{10}{5}=252$ balanced maps the counts in table order
+are $(86,156,2,2,4,2)$. Only the displayed witnesses are needed for
+the upper bound. Note that on $W_{10}$ neither $(4,\infty)$ nor $(4,3)$ has
+equal diagonals. However, a separate ten-letter witness $W_{10}^{=}$
+(\code{data/W10_eq.csv}, formally verified in \code{TenEqualDiag}) with global
+histogram $(12,24,28,24,12)$ realizes all six profiles with equal diagonals
+throughout, proving $q_2=q_2^{=}=q_2^{\mathrm{all}=}=10$. This shows that the
+hypothesis $s\ge3$ in $q_s^{=}\ge 2M+4$ is sharp.
+
+\subsection{Exact minima for seven and nine score levels}\label{sec:small}
+For $s=3$ ($M=8$), the lower bounds of Section~\ref{sec:lower} give
+$q_3\ge 18$ and $q_3^{=}\ge 20$. Both are attained.
+
+\paragraph{Exact unrestricted minimum $q_3=18$.}
+Define the skew $18\times 18$ matrix $W_{18}$ by the upper-triangle strings
+below, where digit $j-i$ of string $i$ (one-indexed) equals $3+(W_{18})_{ij}$
+for $i<j$:
+\[
+\begin{array}{r@{\quad}l@{\qquad}r@{\quad}l}
+  1&\bit{24442241252331606}&10&\bit{33333353}\\
+  2&\bit{4222222414444424}&11&\bit{3333133}\\
+  3&\bit{433442333343332}&12&\bit{335155}\\
+  4&\bit{44444333113423}&13&\bit{31155}\\
+  5&\bit{6243333333322}&14&\bit{3333}\\
+  6&\bit{424334343422}&15&\bit{151}\\
+  7&\bit{43523313423}&16&\bit{33}\\
+  8&\bit{3324444432}&17&\bit{3}\\
+  9&\bit{335331331}&&
+\end{array}
+\]
+All row sums vanish and the score histogram is $(4,24,60,148,60,24,4)$, so
+$B=P+17z^3$. Put $A_j=\max_{a,b}|\mathcal M_j(ab)|$ and $D_j=\mathcal M_j(01)$.
+The twelve balanced selectors in Table~\ref{tab:eighteen} certify all twelve
+profiles and hence $q_3=18$ (formally verified in \code{Eighteen}). Over all
+$\binom{18}{9}=48{,}620$ balanced maps, all six selectors of even order $6$
+have opposite unit diagonal discrepancies ($k_+=-k_-=\pm1$).
+
+\begin{table}[htbp]
+\centering
+\caption{Moment contrasts for twelve balanced selectors on $W_{18}$ ($q_3=18$).}
+\label{tab:eighteen}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccrrrrr@{}}
+\toprule
+$f$ & $e$ & $o$ & $A_2$ & $A_4$ & $A_6$ & $D_3$ & $D_5$\\
+\midrule
+\bit{111110111100000000}&2&3&120&1080&7800&$-96$&$-1440$\\
+\bit{111111111000000000}&2&5&48&528&2448&0&$-480$\\
+\bit{011011111101000000}&2&$\infty$&240&1968&14640&0&0\\
+\bit{111101011010000100}&4&3&0&192&3360&120&1080\\
+\bit{010100101101101100}&4&5&0&672&9120&0&480\\
+\bit{011011000011001110}&4&$\infty$&0&96&480&0&0\\
+\bit{000000001111111110}&6&3&0&0&2880&$-96$&$-480$\\
+\bit{111111110000000010}&6&5&0&0&2880&0&$-960$\\
+\bit{111111110000000100}&6&$\infty$&0&0&2880&0&0\\
+\bit{000011110000111110}&$\infty$&3&0&0&0&$-96$&$-480$\\
+\bit{111100001111000010}&$\infty$&5&0&0&0&0&$-960$\\
+\bit{111100001111000100}&$\infty$&$\infty$&0&0&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Exact equal-diagonal minimum $q_3^{=}=q_3^{\mathrm{all}=}=20$.}
+Keep the $16$-letter $E$-core of Section~\ref{sec:realize} with the cyclic
+rotation (ordering $b=0$ first and $b=1$ second in matching cube order) and
+append four letters $O$ with $O\times O=0$, $E\times O=-(O\times E)^\top$,
+and $O\times E$ rows $(v,u,-u,-v)$ where
+\begin{align*}
+ v&=(1,1,1,1,-2,-2,3,0,\; 1,-1,-1,-1,-2,-2,3,0),\\
+ u&=(-1,-1,-1,-1,2,2,3,0,\; -1,-1,-1,-1,2,2,-3,0).
+\end{align*}
+Both rows have zero sum, coordinatewise equal absolute values $|v|=|u|$, and
+equal absolute values across the two $b$-halves. Assigning $O$-signs
+$(+,+,-,-)$, $(+,-,+,-)$, and $(+,-,-,+)$ for $o=3,5,\infty$ yields
+$D_v+D_u=2H_3$, $D_v-D_u=2H_5$, and zero at $o=\infty$, while the cross-block
+product terms cancel between $O\times E$ and $E\times O$. Thus every profile
+has equal diagonals with $C_{ab}=B+\sigma ab H_e+\frac12(a-b)H_o$ and global
+histogram $(12,40,92,112,92,40,12)$, proving $q_3^{=}=q_3^{\mathrm{all}=}=20$
+(formally verified in \code{EqualDiagonal} and \code{EqualDiagonalLower}).
+
+\paragraph{Exact minima for $s=4$: $q_4=34$ and $q_4^{=}=q_4^{\mathrm{all}=}=36$.}
+At $s=4$ ($M=16$), Section~\ref{sec:lower} gives $q_4\ge 34$ and
+$q_4^{=}\ge 36$. Both are attained by explicit integer matrices archived in
+\code{data/W34.csv} and \code{data/W36.csv} and formally verified in
+\code{ThirtyFourWitness} and \code{ThirtySixWitness}:
+\begin{itemize}
+\item $W_{34}$ has global histogram $(4,44,124,228,356,228,124,44,4)$ and
+realizes all $20$ profiles via $20$ balanced $17$--$17$ selectors. All four
+archived selectors of even order $8$ use opposite unit diagonal discrepancies
+$(k_+,k_-)=(\pm1,\mp1)$, proving $q_4=34$.
+\item $W_{36}$ has global histogram $(16,56,168,268,280,268,168,56,16)$ and
+realizes all $20$ profiles with equal diagonals throughout: each plus side is
+the union of a $17$-set determined by $e$ ($[5,21]$ for $e=8$, and
+$[5,13]\cup[30,33]$ plus two pairs from $\{[22,23],[24,25],[26,27],[28,29]\}$
+for $e\in\{2,4,6,\infty\}$) with one letter $1,2,3,4$ for $o=\infty,7,5,3$,
+yielding $C_{ab}=B+ab H_e+\frac12(a-b)J_o$ with $J_\infty=0$, $J_7=H_7$,
+$J_5=-z(z-1)^5(z+1)$, and $J_3=z^2(z-1)^3(z+1)$. This proves
+$q_4^{=}=q_4^{\mathrm{all}=}=36$.
+\end{itemize}
+
+\subsection{Encoding an odd order by a multiset}
+For the asymptotic construction keep the $2M$ letters of $E$. In
+\eqref{eq:square} we may now take the mixing matrix to be a cyclic
+rotation, with row $i$ supported exactly on the singleton
+$\{1+(i\bmod s)\}$. Only the zero line sums and \eqref{eq:charE}
+are needed. For each fixed pair of $E$ bits the level histogram is
+$P$, since the exponent $s+|V|-|U|$ counts the ones of $V$ and the
+zeros of $U$. Over $E\times E$ the histogram weighted by the product
+of the labels is $4\sigma H_e$, with zero for an absent order.
+The histograms weighted by either single label vanish.
+
+Fix an odd $o$ with $3\le o\le2s-1$. The coefficients of $H_o$ are
+antisymmetric under reversal. Form a multiset $V_o$ by giving score
+$w$ the positive part of the coefficient of $z^{s+w}$ as multiplicity.
+These scores can have either sign, and none is zero. Then
+\begin{equation}\label{eq:multi}
+ H_o(z)=\sum_{w\in V_o}(z^{s+w}-z^{s-w}),\qquad
+ p_o:=|V_o|=\tfrac12\|H_o\|_1,\qquad
+ 2\sum_{w\in V_o}w=H_o'(1)=0 .
+\end{equation}
+The derivative explains why this construction starts at order three.
+
+Partition $V_o$ into minimal nonempty zero-sum submultisets by removing
+one at a time. Each has size at most $2s$, the elementary primitive
+partition bound \cite{Lambert,DGS}. Indeed, within a minimal piece
+start with a positive term and then add a term of sign opposite to the
+current partial sum. Such a term exists since the remaining sum is its
+negative. All nonfinal partial sums lie in $[1-s,s]$, are nonzero and
+are distinct by minimality (algorithmically, extract the zero-sum segment between the first repeated partial sums). There are at most $2s-1$ such integers.
+
+Pack the pieces consecutively into rows of capacity $M$, closing a row
+only when the next piece would not fit. Pad with zeros. Each row has
+sum zero. For $s=2$ the only multiset is $\{-1,-1,2\}$, which fits
+in one row. For $s\ge3$, every row except the last uses more than
+$M-2s$ slots before padding, so the number $r_o$ of rows satisfies
+\begin{equation}\label{eq:packing}
+             r_o\le 1+\frac{p_o}{M-2s}\qquad(s\ge3).
+\end{equation}
+
+\subsection{Putting all the rows in one square}
+For each packed row $v$ introduce four letters of $O$. In their rows
+against each copy of $E$, put $v,-v,v,-v$ in this order. The reverse
+block is the negative transpose, and $O\times O$ is zero. Each row
+sum vanishes by construction and the four copies cancel columnwise.
+Thus the square is admissible.
+
+For the requested odd order give the four letters in each of its
+groups signs $(+,-,+,-)$ and all other groups signs $(+,+,-,-)$.
+For $o=\infty$ use the latter pattern throughout. This balances the
+selector in $O$. In the rectangle $O\times E$ the first pattern
+contributes twice the difference between the histograms of $v$ and
+$-v$ per $E$ bit. The other pattern contributes zero. Summing
+\eqref{eq:multi} gives $4H_o$ for the histogram weighted by the
+first label. The free $E$ bit kills the second label and the product.
+Reversal gives $-4H_o$ for the second label on $E\times O$.
+Balance gives zero for all three signed sums on $O\times O$.
+
+Expanding the two label indicators now gives the integer identity
+\begin{equation}\label{eq:packed}
+             C^{e,o}_{ab}=B+\sigma ab H_e+(a-b)H_o .
+\end{equation}
+In particular the diagonal histograms agree. Each finite power of $x$
+in the probability discrepancy is multiplied by $P/H$, which is
+positive and nonzero at one. Thus \eqref{eq:packed} realizes every
+order. It remains to estimate how many letters the odd orders use.
+
+\subsection{The cost of the largest odd order}
+Let $\xi_1,\ldots,\xi_{2s}$ be independent fair signs and $R$ the
+number of positive signs. Define
+\[
+  U_o=\binom{2s}{o}^{-1}\sum_{|A|=o}\prod_{j\in A}\xi_j .
+\]
+This is a normalized binary Krawtchouk polynomial in the weight,
+up to the choice of which sign to count \cite{MS}. Independence for
+each fixed subset and orthogonality for distinct subsets give
+\[
+       M^2\E[z^R U_o]=H_o(z),\qquad
+       \E U_o^2=\binom{2s}{o}^{-1}.
+\]
+Indeed each included sign contributes $(z-1)/2$ in the first identity
+and each excluded sign $(z+1)/2$. In the second, any two distinct
+subsets leave a centered sign appearing once. Since $U_o$ is constant
+at fixed $R$, grouping by $R$ and using Cauchy--Schwarz gives
+\begin{equation}\label{eq:cost}
+    p_o=\tfrac{M^2}{2}\E|U_o|
+           \le\frac{M^2}{2\sqrt{\binom{2s}{o}}}.
+\end{equation}
+The cost counts absolute coefficients, whereas the $L_4$ norm studied
+by Borwein and Mossinghoff \cite{BMnorm} measures values of a polynomial
+on the unit circle.
+
+The endpoint calculation in \eqref{eq:oddfactor} gives
+$p_{2s-1}=T/2$ exactly. The other odd indices together cost only
+$O(M^2 s^{-3/2})$. In fact $3$ and $2s-3$ each have this bound by
+\eqref{eq:cost}, and for $5\le o\le2s-5$ we can use
+$\binom{2s}{o}\ge\binom{2s}{5}$ in at most $s$ terms. This estimate
+is for large $s$, so coincident endpoints cause no issue. By
+\eqref{eq:packing} the extra alphabet size satisfies
+\[
+   |O|=4\sum_o r_o
+        \le 4(s-1)+\frac{4}{M-2s}\sum_o p_o
+        \qquad(s\ge3).
+\]
+Since $(1-2s/M)^{-1}=1+O(s/M)$, the denominator correction costs
+$O(\sqrt{s})$ letters and rounding costs $O(s)$. Stirling's formula
+therefore gives
+\[
+             |O|\le \left(\frac{2}{\sqrt{\pi s}}+
+                                O(s^{-3/2})\right)M .
+\]
+This elementary packing already proves $q_s^{\mathrm{all}=}\le 2M+(2/\sqrt{\pi s}+O(s^{-3/2}))M$.
+At finite dimensions $s=5,6,7,8$, appending opposite-row pairs to the
+$2M$-letter cyclic-rotation $E$-core with column placements that balance
+absolute scores across the $M$ opposite-label core pairs yields explicit
+full-matrix upper bounds $74,144,286,564$ with equal diagonals on every
+profile (\code{data/packing_s5_W.csv}--\code{packing_s8_W.csv}, certifying
+$q_s^{\mathrm{all}=}\le 74,144,286,564$).
+We now determine both exact second-order constants in \eqref{eq:asymp}.
+
+\subsection{Exact unrestricted second-order constant \texorpdfstring{$1/(16\pi)$}{1/(16 pi)}}\label{sec:exactunrestricted}
+For any balanced selector $f$, define the marginal and product histograms
+\[
+ R_f(z)=\sum_{i,j}f(i)z^{s+W_{ij}},\quad
+ R_f^*(z)=z^{2s}R_f(1/z)=\sum_{i,j}f(j)z^{s+W_{ij}},\quad
+ S_f(z)=\sum_{i,j}f(i)f(j)z^{s+W_{ij}}.
+\]
+Expanding indicators gives the exact decomposition
+\begin{equation}\label{eq:RSdecomp}
+ 4(C^f_{ab}-B)=aR_f+bR_f^*+abS_f.
+\end{equation}
+Whereas the $E$-core of Section~\ref{sec:realize} carries even orders in $S_f$
+(forcing equal diagonals), setting $S_f=0$ and $R_f=E_e+O_o$ in \eqref{eq:RSdecomp} (with $E_e$
+reciprocal of order $e$ and $O_o$ anti-reciprocal of order $o$) gives
+\[
+ (C^f_{ab}-B)_{ab}=\frac12\begin{pmatrix}E_e & O_o\\ -O_o & -E_e\end{pmatrix},
+\]
+realizing opposite diagonal discrepancies without constraining the parity
+array $A$ via $S_f$. Write $A_w=z^{s+w}-z^s$, $D_t=A_t+A_{-t}$, and
+$J_w=A_w-A_{-w}$. Subtracting the all-zero baseline (whose $R$ and $S$ vanish
+by balance), a single oriented entry $W_{ij}=t>0$ together with its reverse
+$W_{ji}=-t$ contributes $\tfrac12[(f_i+f_j)D_t+(f_i-f_j)J_t]$ to $R_f$ and
+$f_if_jD_t$ to $S_f$. The remainder of this subsection outlines the three-stage
+upper-bound construction; the complete machine-checked proofs of Stage~1
+and the final $1/(16\pi)$ theorem are in \code{SecondOrderCore} and
+\code{SecondOrderExact} (the intermediate $1/(4\pi)$ step is an outline
+milestone).
+
+\paragraph{Stages 1--2: sub-$M$ core and cost sharing ($\Theta(M/s)$ and $1/(4\pi)$).}
+Put $c_t=\binom{2s-1}{s+t}$ for $1\le t\le s$, so $P_t=2c_t+v_t$.
+Build a balanced core on two classes $F$ and $C$ of equal even size $L$,
+where $L$ \emph{may be smaller than $M$}. Give the core the monochromatic
+\emph{high} labeling ($\epsilon_1=(-1)^{s+1}$ on $F$, $-\epsilon_1$ on $C$)
+when $e=2s$, and a balanced half-and-half \emph{low} labeling (splitting $F$
+and $C$ equally) for every other even order including $\infty$. Place $c_t$
+directed four-cycles of score $t$ inside $F$ for odd $t$ and inside $C$ for
+even $t$, together with $c_t$ crossing four-cycles between $F$ and $C$ for
+every $t$. In the high labeling the core contributes $R=4\sum_{t>0}\epsilon_t c_t D_t$
+and $S=0$, whereas in the low labeling it contributes $R=S=0$.
+
+Attach the top odd signal $H_{2s-1}$ via roughly $T/(4L)$ packed four-letter
+quartets against the core, placing positive and negative scores on oppositely
+labeled core classes (with inactive signs $(+,-,-,+)$). These quartets supply
+$2H_{2s-1}$ when $o=2s-1$ and $0$ otherwise; crucially, in the high labeling
+their reverse entries against $F$ and $C$ simultaneously supply
+$2\sum_{t>0}\epsilon_t v_t D_t$ for \emph{every} choice of $o$. Since
+$4c_t+2v_t=2P_t$, the core and appended top-odd quartets together realize
+$(R_f+R_f^*)/2=2K$ in the high labeling, with the additional
+anti-reciprocal term $2H_{2s-1}$ in $R_f$ exactly when $o=2s-1$.
+This does not require $L\ge M$. Core capacity needs only
+$L^2+T\ge M^2+2L$, giving $L=M-T/(2M)+O(M/s)<M$. Packing the remaining
+lower orders via quartets already proves $q_s=2M+\Theta(M/s)$ (explicitly
+$1/180\le s(q_s/M-2)\le 464$ for $s\ge16$ in \code{SecondOrderCore}). Call two letters of one class with opposite low labels a \emph{pair}. The
+two lower even orders of largest coefficient norm are $e=2$ and $e=2s-2$.
+For each, reserve a disjoint group of $C$-pairs whose crossing cycles carry
+the coefficients with $t\le s/8$, and append the tail $t>s/8$. This reduces
+the total size to $2L+T/L+O(M/s^{3/2})=2M+T^2/(4M^3)+O(M/s^{3/2})$, giving
+the Stage~2 constant $1/(4\pi)$.
+
+\paragraph{Stage 3: $O\times O$ recovery cycles and the exact constant $1/(16\pi)$.}
+To close the final factor of four, put $\rho=8\lfloor T/(32M)\rfloor$ and
+$a=(3\rho^2-2\rho)/2$ (with $a=0$ for $s\le7$; the first positive $\rho$
+occurs at $s=8$). Select $\rho$ vertices from each of the four label classes
+of the appended top-odd quartets and place $a/2$ directed four-cycles of
+score $1$ among them (inside the $O\times O$ block, split into three edge
+families). To see the count, set $u=\rho/2$, $b=\binom{u}{2}$ and
+$\epsilon=\epsilon_1$. Pair the vertices into $u$ pairs of label sum
+$2\epsilon$, $u$ of sum $-2\epsilon$ and $2u$ of sum zero in both states.
+A directed four-cycle alternating between two pairs of sums $x,y$
+contributes $(x+y,xy)D_1$ to $(R_f,S_f)$. Use $b$ cycles between
+pairs of sum $2\epsilon$, $b$ between pairs of opposite nonzero sums,
+and $2u^2$ between pairs of sum $2\epsilon$ and pairs of sum zero,
+using each pair of pairs at most once. The $a/2$ cycles therefore
+add $(\epsilon a D_1,0)$ in every profile.
+Removing $a/4$ score-$1$ cycles inside $F$ and $a/4$ across the classes and
+cancelling the recovery cycles' low-labeling effect via a reserved group of $C$-pairs
+reduces the core capacity condition to $L^2+T+2a\ge M^2+2L$. Since
+$2a\sim 3T^2/(16M^2)$, the excess over $2M$ drops to
+$T^2/(4M^3)-3T^2/(16M^3)=T^2/(16M^3)\sim M/(16\pi s)$.
+
+With the minimal even $L$, the pairs left in $C$ after these reservations
+have too few internal four-cycle positions at a finite range of small
+dimensions (last at $s=26$ in Stage~2 and $s=29$ in Stage~3), whereas
+every capacity inequality holds analytically for all $s\ge 1024$. Together with
+the lower bound from Section~\ref{sec:lower}, this yields
+\[
+ 2M+\frac{M}{16\pi s}-\frac{2M}{s^2}\le q_s
+ \le 2M+\frac{M}{16\pi s}+O\!\left(\frac{M}{s^{3/2}}\right),
+\]
+formally verified for all $s\ge 1024$ (with explicit upper constant $651{,}000$
+in the $O(M/s^{3/2})$ term) in \code{SecondOrderExact}.
+
+\subsection{Exact equal-diagonal second-order constant \texorpdfstring{$3/4$}{3/4}}\label{sec:exacteqdiag}
+To match the lower bound \eqref{eq:three_quarters_lb} with equal diagonals on
+every profile, we build a $4n$-letter core split into four quadrants
+$A_+,A_-,B_+,B_-$ of size
+\[
+ n=\left\lceil\tfrac12\sqrt{M^2+V_{\mathrm{ev}}}\right\rceil
+ =\frac{M}{2}+\frac{T}{16M}+O\!\left(\frac{M}{s}\right),
+\]
+so $4n=2M+T/(4M)+O(M/s)$. Set $b_t=\lfloor v_t/(4n)\rfloor$ initially, then
+repair the signed moment $\sum_{t=1}^s (-1)^t t b_t=0$ by deleting
+$j=\max(0,\lceil d/2\rceil)$ twos and $2j-d$ ones (where $d$ is the initial
+sum, $|d|<s(s+1)/2$); this supply is available for every $s\ge24$ (and we set
+all $b_t=0$ at smaller $s$). Let $p_t$ be the largest integer at most $P_t/n$
+with the parity of $b_t$; since $4nb_t\le v_t\le P_t$, we have $p_t\ge 3b_t$
+and $0\le P_t-np_t<2n$.
+
+Give the core the \emph{high} labeling $(+,+,-,-)$ on $(A_+,A_-,B_+,B_-)$ for
+$e=2s$, and the \emph{low} labeling $(+,-,+,-)$ for every $e\ne 2s$. Using
+disjoint cyclic perfect matchings $i\mapsto i+d\bmod n$ between quadrants and
+cyclic shifts $1\le d<n/2$ within quadrants, assign for each $t>0$ (with
+$w=\epsilon_t t$):
+\begin{enumerate}
+\item $b_t$ matchings of score $w$ from each $A$ quadrant to each $B$ quadrant;
+\item for even $t$, $2b_t$ matchings of score $w$ on $A_+\to A_-$ and
+$B_+\to B_-$, $p_t-b_t$ neutral matchings (paired matchings of opposite score signs $\pm t$,
+since $p_t-b_t$ and $p_t-3b_t$ are even) on each of those two pairs, and
+$(p_t+b_t)/2$ shifts of score $t$ inside each quadrant;
+\item for odd $t$, $2b_t$ matchings of score $w$ on $A_+\to B_-$ and
+$B_+\to A_-$, completed to $p_t$ matchings on all four $A$--$B$ pairs by
+neutral matchings ($p_t-b_t$ on like subscripts, $p_t-3b_t$ on unlike).
+\end{enumerate}
+Capacity holds for every $s\ge3$: each $A$--$B$ pair uses
+$\sum_{\mathrm{odd}}p_t+\sum_{\mathrm{even}}b_t\le (M^2+V_{\mathrm{ev}})/(4n)\le n$
+matchings, and each class uses
+$\sum_{\mathrm{even}}(p_t+b_t)\le (M^2-2T+V_{\mathrm{ev}})/(4n)<n$
+(an even integer, so at most $n-1$). All row sums vanish by
+$\sum (-1)^t tb_t=0$. Writing $Z(w)=z^{s+w}$, $L_t=Z(t)+Z(-t)-2Z(0)$, and
+$J_t=Z(t)-Z(-t)$, both labelings produce the identical odd marginal
+$R_f=H^{\mathrm{core}}:=\sum_{t>0}4nb_t\epsilon_t J_t$, while the product sum
+is $S_f=4\sum_{t>0}(-1)^t np_t L_t$ in the high labeling and $S_f=0$ in the
+low labeling.
+
+Pair the $4n$ core columns into $2n$ opposite-label pairs valid for both core
+labelings ($A_+$ with $B_-$, $A_-$ with $B_+$). To switch $H^{\mathrm{core}}$
+on or off, pack $2nb_t$ copies of $\epsilon_t t$ into zero-sum rows of capacity
+$2n$, duplicate each entry on its column pair, and append two vertices with
+rows $(v,-v)$ labeled $(+,-)$ for $o=2s-1$ and $(-,+)$ otherwise. This main
+switch adds $\pm H^{\mathrm{core}}$ to $R_f$ and $0$ to $S_f$, requiring
+$2\lceil 2n\sum b_t/(2n-2s)\rceil\le T/(2M)+O(s)$ letters. The rounding
+remainder $H_{2s-1}-H^{\mathrm{core}}$ and all lower odd orders pack into
+four-letter quartets of cost $O(M/s)$. For each residual zero-sum row $v$,
+place $(v,-v)$ on the first columns of the pairs and another $(v,-v)$
+on the partners, with zeros elsewhere. Label the first two rows $(+,-)$
+and the other two $(+,-)$ when active and $(-,+)$ otherwise. This gives
+twice the corresponding odd polynomial when active and zero otherwise,
+with zero contribution to $S_f$. The even remainders
+$4(-1)^t(P_t-np_t)$ and $8[z^{s+t}]H_e$ ($e<2s$) are realized by balanced
+$2\times 2$ blocks $\bigl(\begin{smallmatrix}t&-t\\-t&t\end{smallmatrix}\bigr)$
+and disjoint directed four-cycles of total cost $O(M/s)$.
+
+In every profile $R_f=-R_f^*$ is purely anti-reciprocal, so
+$C_{ab}=B+ab\alpha_e H_e+\frac12(a-b)\beta_o H_o$ has equal diagonals
+throughout, with total alphabet size
+\[
+ 4n+\frac{T}{2M}+O\!\left(\frac{M}{s}\right)
+ = 2M+\frac{3T}{4M}+O\!\left(\frac{M}{s}\right)
+ = 2M+\frac{3M}{4\sqrt{\pi s}}+O\!\left(\frac{M}{s}\right).
+\]
+Together with \eqref{eq:three_quarters_lb}, this proves the equal-diagonal
+asymptotic in Theorem~\ref{th:size} (formally verified for all $s\ge 1024$ in
+\code{EqualDiagonalExact}).
+
+\section{Full blindness for a fixed deterministic map}\label{sec:blind}
+
+We now prove Theorem~\ref{th:gcd}. There is no bound on the number of
+score levels in this section. The argument works with either observation
+in the theorem, and uses the uniform null throughout.
+
+\subsection{Independence and the divisibility obstruction}
+Put $W=w(X)$ and let $V$ denote the observation. For any event $A$
+determined by $V$, its tilted probability is constant if and only if
+\begin{equation}\label{eq:basu}
+ \sum_t e^{\theta t}\bigl[\Pr_0(A,W=t)-\Pr_0(A)\Pr_0(W=t)\bigr]=0
+ \qquad(\theta\in\R),
+\end{equation}
+where $t$ runs over the distinct scores. With $l$ levels, evaluate
+\eqref{eq:basu} at $\theta=0,\ldots,l-1$. The Vandermonde matrix on the distinct
+numbers $e^t$ is invertible, so each bracket is zero. Thus full
+blindness is equivalent to independence of $W$ and $V$ at the null.
+In the terminology of Basu \cite{Basu}, $W$ is complete and sufficient
+for the tilt, and a fully blind observation is ancillary. Sufficiency
+follows from uniformity within levels, and the same Vandermonde
+calculation proves completeness.
+
+Write $d=q/g$, $a_j=k_j/g$, and let $m_t$ be the size of level $t$.
+The event that every output has the specified color $j$ is observable
+even after pooling. Independence makes the number of words at level
+$t$ in that event equal to
+\[
+           m_t(k_j/q)^n=m_t a_j^n/d^n .
+\]
+This is an integer for each $j$. Since $\gcd_j a_j^n=1$, a B\'ezout
+combination gives $d^n\mid m_t$. It is important to use all the
+colors, since no individual $a_j$ need be coprime to $d$.
+
+If $g=1$, one level exhausts all $q^n$ words and the line equations
+force its value to be zero. Otherwise a nonzero table with zero line
+sums must have both positive and negative entries, so its support
+has size at least $2d^n$. For comparison, without a blindness
+constraint the minimum is $2^n$. At least two slices must be active
+and induction applies to each active slice. A product of $n$ two-point
+contrasts attains equality. In the language of unitrades, Potapov
+\cite[Props.~1 and 2]{Potapov} gives the Cartesian product construction
+and the corresponding lower bound. We next attain the larger bound
+imposed by the prescribed observation.
+
+\subsection{Placing one positive and one negative entry in each block}
+Assume $g\ge2$. Split each color class into groups of $g$ letters.
+Index the $d$ groups by $\Z/d\Z$ and name the letters of group $i$
+by $i_0,\ldots,i_{g-1}$. Each ordered sequence of groups defines a
+block of $g^n$ words. Our table will have a single $+1$ and a single
+$-1$ in each block, with zeros elsewhere. Then the conditional law of
+$W$ is identical in all blocks. The ordered output is a function of
+the group sequence, proving full blindness for both observations.
+
+To ensure membership in $I$, it suffices in addition to zero line sums
+to pair the positive words bijectively with negative words having the
+same multiset of letters. Indeed the product $\prod_j p(x_j)$ is
+constant on each such class. The pairing may cross block boundaries.
+
+\paragraph{Even $d$ or at least three axes.}
+Choose a map $c:\Z/d\Z\to\{1,\ldots,n\}$ with $c(\tau)\ne c(\tau+1)$.
+Alternate 1 and 2 around the cycle, replacing the final color by 3
+if $d$ is odd. For group sequence $(i_1,\ldots,i_n)$ let
+$\tau=\sum_j i_j\bmod d$. In the positive word use copy 1 on axis
+$c(\tau)$ and copy 0 elsewhere. In the negative word use copy 1 on
+axis $c(\tau+1)$ and copy 0 elsewhere. These two words are distinct.
+
+Fix the letters on all but one axis. As the free group varies, $\tau$
+and $\tau+1$ both traverse the full cycle. After deleting the free axis,
+the positive and negative copy patterns therefore have the same
+multiset. The fixed copies match equally many patterns of either
+sign, and each match specifies exactly one free letter. This proves
+all line sums are zero. Swapping the \emph{whole letters} on axes
+$c(\tau)$ and $c(\tau+1)$ preserves $\tau$ and interchanges the prescribed
+signs. This involution gives the required pairing.
+
+\paragraph{Two axes and odd $d$.}
+Here $d\ge3$. View an ordered pair as an arc on the letters. For
+each $i\in\Z/d\Z$ insert the directed triangle
+\[
+           i_0\longrightarrow i_1\longrightarrow(i+1)_0
+                            \longrightarrow i_0 .
+\]
+For each $2\le j\le(d-1)/2$ and every $i$, also insert
+\[
+         i_0\longrightarrow(i+j)_0,\qquad
+         (i+j)_1\longrightarrow i_1 .
+\]
+Put $+1$ on the inserted arcs and $-1$ on their reverses. The triangles
+cover each ordered group pair of difference $0,1,-1$ once. Each
+further step covers differences $j,-j$ once. Within a group the arc
+uses distinct copies. For adjacent groups the two opposing arcs use
+different copies at one end, and for larger steps they use disjoint
+copy layers. Thus no inserted arc is the reverse of another.
+There is one entry of each sign per block. Triangles balance the
+in- and out-degrees, and each additional step is a permutation on
+its copy layer. This proves the line equations. Reversal supplies the
+pairing, completing the proof of Theorem~\ref{th:gcd}.
+
+\subsection{Binary consequences}
+For a split of sizes $k,q-k$ we have $g=\gcd(k,q)$. If $q$ is prime,
+full blindness is impossible for any nonconstant split and nonzero
+table with zero line sums. Analyticity then guarantees a discrepancy
+throughout some punctured neighborhood of zero. If $q$ is composite,
+the smallest support over all nonconstant binary splits and blind
+nonzero tables is $2p^n$, where $p$ is the smallest prime divisor of
+$q$. Indeed $d>1$ divides $q$, and the split $k=q/p$ realizes $d=p$.
+The consecutive split of the four-cycle attains this minimum of eight.
+
+There is also a simple second-order obstruction. Suppose $g=1$, $w$
+is integral and the first derivative vanishes. If the second derivative
+also vanishes, the all-plus event must have the global second moment
+of $W$. Clearing the null denominator gives
+\[
+          \sum_{x:\,Y(x)=(+,\ldots,+)} w(x)^2
+                  =\frac{k^n}{q^n}\sum_x w(x)^2 .
+\]
+Consequently $q^n\nmid\sum_x w(x)^2$ forces order two. Divisibility
+itself leaves higher orders possible, as the five-letter example
+below demonstrates.
+
+\section{Uniform local detection and the effect of pooling}\label{sec:test}
+
+In this and the next section $N$ denotes the sample size. We call
+$r$ the detection order of a law $Q_t$ at a null $P$ when
+$Q_t-P=v t^r+o(|t|^r)$ with $v\ne0$. All laws here have a fixed
+finite output alphabet, and $P_y>0$ on it. Given $N$ independent
+observations, a test $\phi$ takes values in $[0,1]$ and has risk
+\[
+       \risk_N(\phi,t)=\E_{P^{\otimes N}}\phi+
+                          \E_{Q_t^{\otimes N}}(1-\phi).
+\]
+We require a single test for the whole specified alternative.
+
+\begin{proposition}[Uniform local annulus]\label{prop:annulus}
+Suppose $Q_t-P=v t^r+o(|t|^r)$ as $t\to0$, with $v\ne0$ and integer
+$r\ge1$. There are model-dependent constants $c,C,\rho_0>0$ such that
+for every $N\ge1$ and $0<\rho<\rho_0$,
+\begin{equation}\label{eq:annulus}
+  1-\sqrt{NC\rho^{2r}}
+    \ \le\ \inf_\phi\sup_{\rho\le |t|<\rho_0}\risk_N(\phi,t)
+    \ \le\ \frac{4}{1+Nc\rho^{2r}} .
+\end{equation}
+Thus the separation scale is $N^{-1/(2r)}$.
+\end{proposition}
+
+\begin{proof}
+Write $A(P,S)=\sum_y\sqrt{P_y S_y}$ for the affinity and
+$\chi^2(S,P)=\sum_y(S_y-P_y)^2/P_y$. The expansion implies
+$\chi^2(Q_\rho,P)\le C\rho^{2r}$ for all sufficiently small $\rho$.
+For any probability law $S$, factoring the difference of its density
+and that of $P$ into a sum and difference of square roots and applying
+Cauchy--Schwarz on the product space gives
+\[
+  \TV(P^{\otimes N},S^{\otimes N})^2
+       \le 1-A(P,S)^{2N}
+       \le 2N(1-A(P,S))\le N\chi^2(S,P).
+\]
+The last step follows by squaring
+$|\sqrt{S_y}-\sqrt{P_y}|\le |S_y-P_y|/\sqrt{P_y}$.
+At $t=\rho$ the risk is at least one minus total variation. This
+proves the lower bound.
+
+Since $\sum_y v_y=0$, choose $a,b$ with $v_a>0>v_b$. Fix
+$0<\eta<\min(v_a,-v_b)$, put $u=\eta\rho^r$, and define two reference
+alternatives
+\[
+                  S_\pm=P\pm u(\mathbf e_a-\mathbf e_b)
+\]
+using coordinate vectors. Choose $\rho_0$ small enough for both laws to
+be strictly positive. By the two-sided expansion we can also ensure
+that, for every $R=Q_t$ in the annulus, either
+$R_a-P_a\ge u$ and $P_b-R_b\ge u$, or the same inequalities hold
+with $a,b$ interchanged. For the corresponding reference $S$,
+$(P_y-S_y)(R_y-S_y)\le0$ at every $y$.
+
+Reject when either reference likelihood ratio against the null is at
+least one. Under the null each rejection event has probability at most
+$A(P,S_\pm)^N$ by Markov's inequality applied to the square root of
+the ratio. Under $R^{\otimes N}$ acceptance requires the corresponding
+ratio to be below one. Applying the same inequality to its inverse
+square root gives the upper bound $(\sum_y R_y\sqrt{P_y/S_y})^N$.
+This is at most $A(P,S)^N$, since
+\[
+ \sum_y R_y\sqrt{P_y/S_y}-A(P,S)
+       =\sum_y(R_y-S_y)(\sqrt{P_y/S_y}-1)\le0 .
+\]
+For either reference, the single cell $a$ gives
+\[
+  1-A(P,S)=\tfrac12\sum_y(\sqrt{P_y}-\sqrt{S_y})^2
+       \ge\frac{u^2}{2(\sqrt{P_a}+\sqrt{S_a})^2}\ge\frac{u^2}{8}.
+\]
+Thus the two null probabilities and the one miss probability are each
+at most $\exp(-Nu^2/8)\le(1+Nu^2/8)^{-1}$. With $c=\eta^2/8$ this
+proves the stronger numerator $3$. We give $4$ in \eqref{eq:annulus}
+to agree with the formal bound in Section~\ref{sec:check}.
+\end{proof}
+
+Always accepting has risk one. Thus \eqref{eq:annulus} forces the
+optimal risk to tend to one if $N\rho^{2r}\to0$ and to zero if
+$N\rho^{2r}\to+\infty$. The test uses the radius and the model,
+including the direction $v$. It does not use $t$ or its sign.
+
+\subsection{Computing the leading constant}
+For an observation $Y$ of a finite tilt with score $W$, put
+$P_y=\Pr_0(Y=y)$ and define
+\[
+  \Delta_j(y)=\E_0[(\ind_{\{Y=y\}}-P_y)W^j].
+\]
+The identity
+\[
+ Q_t(y)-P_y=\frac{\E_0[(\ind_{\{Y=y\}}-P_y)e^{tW}]}{\E_0 e^{tW}}
+\]
+gives $v=\Delta_r/r!$ at the first nonzero vector $\Delta_r$.
+If there are $l$ levels, vanishing through $l-1$ gives full blindness
+by the Vandermonde system on the levels themselves. For a finite
+detection order $r$ the constant is
+\begin{equation}\label{eq:chi}
+       \lim_{t\to0}\frac{\chi^2(Q_t,P)}{t^{2r}}
+             =\frac{1}{(r!)^2}\sum_y\frac{\Delta_r(y)^2}{P_y}.
+\end{equation}
+
+\paragraph{Six letters.}
+Take $f=\bit{000111}$ and
+\[
+ W_6=\begin{pmatrix}
+ 0&0&0&0&0&0\\
+ 0&0&2&0&-1&-1\\
+ 0&-2&0&2&1&-1\\
+ 0&0&-2&0&0&2\\
+ 0&1&-1&0&0&0\\
+ 0&1&1&-2&0&0
+ \end{pmatrix}.
+\]
+Table~\ref{tab:six} gives the counts needed for \eqref{eq:chi}.
+
+\begin{table}[htbp]
+\centering
+\caption{Score frequencies by ordered output for $W_6$ and the split \bit{000111}.}
+\label{tab:six}
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+$Y$ & $-2$ & $-1$ & $0$ & $1$ & $2$ & Total\\
+\midrule
+$00$ & 1&0&7&0&1&9\\
+$01$ & 0&3&4&1&1&9\\
+$10$ & 1&1&4&3&0&9\\
+$11$ & 1&0&7&0&1&9\\
+\midrule
+Total & 3&4&22&4&3&36\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The conditional first moments vanish and every conditional second
+moment is $8/9$. In cell order $00,01,10,11$ the first surviving
+vector and the resulting constant are
+\[
+       \Delta_3=(0,1/6,-1/6,0),\qquad
+       \lim_{t\to0}\frac{\chi^2(Q_t,P)}{t^6}=\frac1{162}.
+\]
+In fact $C_{01}-C_{10}=(z-1)^3(z+1)$, so the two orientations have
+different probabilities at every $t\ne0$. Pooling them gives three
+palindromic rows. The count law $Q_t^{\rm cnt}$ is exactly the same
+at $t$ and $-t$, with null $P^{\rm cnt}=(1/4,1/2,1/4)$. Its cubic
+contrast cancels and
+\[
+       \Delta_4^{\rm cnt}=(1/6,-1/3,1/6),\qquad
+       \lim_{t\to0}\frac{\chi^2(Q_t^{\rm cnt},P^{\rm cnt})}{t^8}
+                      =\frac1{1296}.
+\]
+Proposition~\ref{prop:annulus} gives scales $N^{-1/6}$ for the ordered
+pair and $N^{-1/8}$ for the count. The latter detects magnitude despite
+complete loss of sign.
+
+\paragraph{Five letters.}
+Now take the unbalanced map $f=\bit{10011}$ and
+\[
+ W_5=\begin{pmatrix}
+ 0&2&1&-1&-2\\
+ -2&0&2&1&-1\\
+ -1&-2&0&2&1\\
+ 1&-1&-2&0&2\\
+ 2&1&-1&-2&0
+ \end{pmatrix}.
+\]
+Both displayed matrices are skew with zero row sums. For $W_5$ the
+null law is $(4,6,6,9)/25$. Each cell histogram is symmetric in
+the score and the common conditional second moment is $2$.
+The sum of squares is $50$, divisible by $25$. The conditional fourth
+moments are $(8,6,6,22/3)$ and the global fourth moment is $34/5$.
+Thus even with the order retained,
+\[
+      \Delta_4=\tfrac{24}{125}(1,-1,-1,1),\qquad
+      \lim_{t\to0}\frac{\chi^2(Q_t,P)}{t^8}=\frac1{900}.
+\]
+Here the prime alphabet precludes full blindness, but the first
+detectable change occurs only at order four.
+
+\subsection*{Why the annulus is local}
+A law can return to the null away from the origin. Use two groups
+of ten letters, labeled by group. In each diagonal block put twice the
+oriented ten-cycle. Make the upper cross block circulant with five
+$+1$ entries followed by five $-1$ entries in its first row. Use the
+negative transpose below. This gives a skew square with zero lines.
+Writing $u=\cosh t$, the mean weights in the diagonal and mixed
+blocks are, respectively,
+\[
+   \frac{8+2\cosh(2t)}{10}=\frac{3+2u^2}{5},\qquad u .
+\]
+Their difference is $(u-1)(2u-3)/5$. The profile is $(2,\infty)$,
+yet all four cell probabilities return to $1/4$ at $\cosh t=3/2$.
+An alternative containing this point has minimax risk one, whatever
+the sample size. A global testing claim therefore needs more than
+the local profile.
+
+\section{Partial loss of order and local minimax risk}\label{sec:swaps}
+
+Fix $s\ge2$, a profile $(e,o)$ and the coefficients of
+\eqref{eq:law}. After each of $N$ independent pairs is generated,
+swap its two reported bits with known probability $\lambda_N$,
+independently of the pair and of all other swaps. The swap flags are
+hidden. Only the resulting ordered pairs are observed. Write
+$\delta_N=1-2\lambda_N$. This multiplies the antisymmetric part by
+$\delta_N$ and leaves the symmetric part unchanged. At $\delta_N=0$
+the experiment is equivalent to observing the count in each pair,
+since a fair coin reconstructs the mixed orientation. Negative
+$\delta_N$ reverses the preferred orientation.
+
+Set $\sigma=1$ when $e=\infty$. Under the uniform null the functions
+\[
+             U(a,b)=\sigma ab,\qquad V(a,b)=(a-b)/\sqrt2
+\]
+are bounded, centered and orthonormal. The one-pair density ratio and
+its coefficients after swapping are
+\begin{equation}\label{eq:density}
+ \frac{Q_{N,\theta}}{Q_0}=1+A(\theta)U+B_N(\theta)V,\qquad
+ A(\theta)=\frac{x(\theta)^e}{4},\quad
+ B_N(\theta)=\frac{\delta_N x(\theta)^o}{4\sqrt2}.
+\end{equation}
+For each absent order the coefficient and its strength are identically zero.
+By orthonormality, $\E_{N,\theta}(U,V)=(A,B_N)$ and
+$\chi^2(Q_{N,\theta},Q_0)=A^2+B_N^2$ exactly. The four-cycle at
+$s=1$ is separate. Its alternating split uses $A=x^2$ and $B_N=0$,
+and its consecutive split has both coefficients zero.
+
+For a known radius $\rho_N>0$ put
+\[
+  \alpha_N=\sqrt N A(\rho_N),\qquad
+  \beta_N=\sqrt N |B_N(\rho_N)|,\qquad
+  \gamma_N^2=\alpha_N^2+\beta_N^2 .
+\]
+Let $R_N^*$ be the infimum, over all tests, of the type I error plus
+the largest type II error over $|\theta|\ge\rho_N$. This time there
+is no outer cutoff. We apply local asymptotic normality as in van der
+Vaart \cite[Chs.~7 and 15]{vdV} and Gaussian mixture testing as in
+Ingster and Suslina \cite[Chs.~2 and 3]{IS}. The argument below
+establishes uniformity over the unbounded alternative.
+
+\begin{corollary}[Partial pair swapping]\label{cor:risk}
+For the fixed model above, if $\gamma_N^2\to0$, then $R_N^*\to1$.
+If $\gamma_N^2$ diverges, meaning $\gamma_N^2\to+\infty$, then
+$R_N^*\to0$. If $\rho_N\to0$ and
+$(\alpha_N,\beta_N)\to(\alpha,\beta)$ with finite limits, then
+\begin{equation}\label{eq:limit}
+ R_N^*\longrightarrow
+ \E\min\left\{1,\exp\!\left(\alpha Z_1-\frac{\alpha^2+\beta^2}{2}\right)
+                        \cosh(\beta Z_2)\right\},
+\end{equation}
+where $Z_1,Z_2$ are independent standard normals.
+\end{corollary}
+
+\begin{proof}
+At the positive boundary the product chi-square divergence is
+$(1+\gamma_N^2/N)^N-1\le\exp(\gamma_N^2)-1$, by independence.
+When the strength vanishes, total variation tends to zero and always
+accepting gives the matching upper bound. When the strength diverges,
+put $b_N:=\max\{A(\rho_N),|B_N(\rho_N)|\}$ and choose a coordinate
+$U$ or $V$ whose absolute boundary mean is $b_N$.
+Then $Nb_N^2\ge\gamma_N^2/2$. Reject if its absolute
+sample mean exceeds $b_N/2$. The magnitude of its expectation is
+nondecreasing in $|\theta|$ by \eqref{eq:density}. Bounded variances
+and Chebyshev's inequality bound each error uniformly by
+$O(1/(Nb_N^2))$. Neither argument requires shrinking radii.
+
+For the finite local limit write $(S_N,T_N)=N^{-1/2}\sum_{j=1}^N
+(U_j,V_j)$. Use the equal mixture of the two product laws at
+$\pm\rho_N$, choosing one common sign for the whole sample. The
+largest miss probability dominates its average under this mixture.
+Writing $L_+,L_-$ for the two sample likelihood ratios, the optimal
+sum of errors against the mixture is
+\[
+              \E_0\min\{1,(L_++L_-)/2\}.
+\]
+This follows by minimizing at each sample point. Under the null we
+have jointly, after relabeling the endpoints if necessary,
+\[
+ \log L_\pm=\alpha_NS_N\pm\beta_NT_N-\gamma_N^2/2+o_{Q_0^{\otimes N}}(1).
+\]
+Indeed the linear terms in the factors are uniformly $O(N^{-1/2})$.
+The sum of the cubic remainders is $O(N^{-1/2})$, and the empirical
+second-moment matrix converges to the identity by the law of large
+numbers. The null central limit theorem and bounded continuity of
+the truncated likelihood as a function of both log likelihoods give
+\eqref{eq:limit} as a lower bound on the limit inferior.
+
+If both limits are zero we are done. Otherwise reject when
+\begin{equation}\label{eq:test}
+      \alpha_NS_N+\log\cosh(\beta_NT_N)>\gamma_N^2/2 .
+\end{equation}
+The limiting boundary has probability zero under every finite Gaussian
+shift. For $\alpha>0$ condition on the second coordinate. If
+$\alpha=0$ and $\beta>0$ there are only two threshold points for that
+coordinate. In particular the null rejection probability converges.
+
+Take a subsequence realizing the limit superior of the worst miss
+probability of \eqref{eq:test}, and on it choose alternatives within
+$1/N$ of the supremum. Pass to a further subsequence on which
+$|\theta_N|/\rho_N\to u\in[1,\infty]$ and the odd shift has constant
+sign, possibly zero. If $u<\infty$ then $\theta_N\to0$ and
+$|x(\theta_N)|/x(\rho_N)\to u$. Each one-pair law tends to the null,
+so the centered covariance tends to the identity. Boundedness gives
+the Lindeberg condition for every linear combination. The triangular
+array central limit theorem and the exact means therefore give a
+limit of independent unit-variance normals with means
+$\alpha u^e$ and $\pm\beta u^o$, with absent means set to zero.
+
+The limiting rejection rule is nondecreasing in the first coordinate
+and in the absolute value of the second. For $c,m\ge0$ and standard
+normal density $\varphi$,
+\[
+ \frac{d}{dm}\Pr(|Z_2+m|>c)=\varphi(c-m)-\varphi(c+m)\ge0 .
+\]
+Independence gives limiting power at least that at $u=1$.
+If $u=\infty$, the ratio $|x(\theta_N)|/x(\rho_N)$ tends to infinity. For every fixed $K>1$ it is eventually at least
+$x(K\rho_N)/x(\rho_N)\to K$. The variances of the normalized sums
+are bounded. A positive limiting $\alpha$ forces $\alpha_NS_N$ to
+$+\infty$ in probability. A positive limiting $\beta$ forces
+$|\beta_NT_N|$ to infinity. The first term in \eqref{eq:test} is
+always bounded below in probability because its mean is nonnegative,
+and $\log\cosh y\ge\max(0,|y|-\log 2)$. Thus power tends to one
+in this case.
+
+The limiting rule at $u=1$ is the likelihood test against the equal
+mixture of the Gaussian shifts $(\alpha,\pm\beta)$. It has equal power
+at both endpoints by reflection. Its size plus either miss probability
+equals the simple mixture risk in \eqref{eq:limit}. The subsequence
+argument gives this as an upper bound on the limit superior of $R_N^*$,
+proving the claim.
+\end{proof}
+
+When $\beta=0$ the limit is $2\Phi(-\alpha/2)$, with $\Phi$ the
+standard normal distribution function. For $(e,o)=(4,3)$ the radius
+$\rho_N\asymp N^{-1/8}$ keeps the even strength of constant order.
+The odd strength is then of order $N^{1/8}|\delta_N|$. Thus both
+components can contribute when $|\delta_N|\asymp N^{-1/8}$.
+
+\subsection*{A finite-sample exception}
+For $o<e$ the equal boundary mixture need not be least favorable at
+finite $N$. Take $N=5$, $e=18$, $o=3$ and $\delta_N=1/4$, so
+$\lambda_N=3/8$. Write $P_x$ for the one-pair law. Then
+\[
+ P_x(a,b)=\tfrac14\left(1-ab\,x^{18}/4+(a-b)x^3/32\right).
+\]
+Take $x_0=1/8$ at the boundary and $x_1=99/100$ farther out.
+Set $Q=P_0^{\otimes5}$ and
+$R_j=(P_{x_j}^{\otimes5}+P_{-x_j}^{\otimes5})/2$ for $j=0,1$.
+
+Here is a finite arithmetic certificate. If $m$ pairs are mixed and
+$J$ of these have orientation $(+,-)$, put $a_x=x^{18}/4$ and
+$b_x=x^3/16$. The ratio of the symmetric sample mixture at $x$
+to $Q$ is
+\[
+ L_x(m,J)=\frac{(1-a_x)^{5-m}}2
+       \sum_{\eta=\pm1}(1+a_x+\eta b_x)^J(1+a_x-\eta b_x)^{m-J}.
+\]
+The null mass of the state is $\binom5m\binom mJ 2^{-5-m}$.
+Substituting $a_{x_0}=2^{-56}$ and $b_{x_0}=2^{-13}$ in the
+21 states gives $|L_{x_0}-1|>2^{-56}$ throughout. The unique optimal
+test $\phi$ against $R_0$ rejects precisely at
+\[
+ (m,J)\in\{(2,0),(2,2),(3,0),(3,3),(4,0),(4,4),
+                     (5,0),(5,1),(5,4),(5,5)\}.
+\]
+Summing the state masses times their ratios gives
+\[
+  \E_Q\phi=17/64,\qquad
+  \E_{R_0}\phi\simeq0.26562500814907,\qquad
+  \E_{R_1}\phi\simeq0.26440004973011 .
+\]
+The strict ordering follows by clearing denominators. Each likelihood
+ratio lies between zero and $(1+1/4+1/16)^5<4$. Thus for $w=2^{-64}$
+the ratio of $R=(1-w)R_0+wR_1$ to $Q$ differs from $L_{x_0}$ by at
+most $4w<2^{-56}$. The same test remains optimal, giving a strictly
+larger minimax lower bound since
+\[
+      \sum\min(Q,R)-\sum\min(Q,R_0)
+               =w(\E_{R_0}\phi-\E_{R_1}\phi)>0 .
+\]
+This proves failure of finite-sample least favorability without needing
+the exact minimax value.
+
+\section{Discussion and verification}\label{sec:check}
+
+\subsection{Open problems}
+Theorem~\ref{th:size} settles both the unrestricted and equal-diagonal
+second-order constants as well as all exact minima through $s=4$. Two
+natural questions remain.
+\begin{enumerate}
+\item What are the exact values of $q_s$ and $q_s^{=}$ for $s\ge5$?
+Notice that $q_s=2^{s+1}+2$ for $s=2,3,4$, while the finite inequality
+$T^2\le 4q^2\Delta$ first forces $q_s>2^{s+1}+2$ at $s=11$
+($q_{11}\ge 4100=2^{12}+4$). The integral arguments in
+Section~\ref{sec:lower} exclude this size for every $s\ge9$.
+For which $s$ with $5\le s\le8$ is $q_s=2^{s+1}+2$?
+\item Can the upper error term $O(2^s/s^{3/2})$ in \eqref{eq:asymp} for $q_s$
+be tightened to match the one-sided lower error $O(2^s/s^2)$?
+\end{enumerate}
+
+Table~\ref{tab:bounds} collects the sharpest verified bounds for $2\le s\le8$.
+Values for $s\le4$ (Sections~\ref{sec:ten}--\ref{sec:small}) are exact and formally verified in Lean~4. For $5\le s\le8$,
+unrestricted lower bounds use $2M+2$, equal-diagonal lower bounds use
+\eqref{eq:eqdiag_ineq}, and upper bounds use the explicit full matrices
+archived in \code{data/packing_s5_W.csv}--\code{packing_s8_W.csv} (each
+having equal diagonals on every profile, hence bounding $q_s^{\mathrm{all}=}$).
+\begin{table}[htbp]
+\centering
+\caption{Verified bounds on the unrestricted minimum $q_s$ and equal-diagonal
+minimum $q_s^{=}$ (exact for $s\le4$).}
+\label{tab:bounds}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$s$ & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+\midrule
+$q_s$ lower & 10 & 18 & 34 & 66 & 130 & 258 & 514\\
+$q_s$ upper & 10 & 18 & 34 & 74 & 144 & 286 & 564\\
+\midrule
+$q_s^{=}$ lower & 10 & 20 & 36 & 70 & 138 & 276 & 548\\
+$q_s^{=}$ upper & 10 & 20 & 36 & 74 & 144 & 286 & 564\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Reproducible checks}
+
+\paragraph{Finite computations.}
+Running \code{python3 check_paper.py} requires Python $\ge 3.10$,
+its standard library, \code{main.tex}, and the CSV witnesses in \code{data/}.
+The program reads the displayed matrices and numerical tables, verifies all
+six exact small-dimension witnesses ($W_{10}$, $W_{10}^{=}$, $W_{18}$,
+$W_{20}$, $W_{34}$, $W_{36}$) and all four explicit packing matrices for
+$5\le s\le 8$ (200 profiles), recomputes Table~\ref{tab:bounds} and the
+thresholds at $s=9,10,11$, enumerates balanced-map censuses, checks all $4^5$ samples
+in the finite-sample exception, verifies the equal-diagonal core capacities and moment repair, plus $\rho$,
+$a$, the minimal even $L$ and the base core capacities (before columns are
+reserved) on $3\le s\le 64$ and $s=128,\dots,8192$, and $L<M$ and the
+numerical lower brackets at $s=1024,2048,4096,8192$, and compares coefficients for
+the earlier constructions. With \code{--build}, it runs Tectonic at a fixed
+timestamp in two temporary directories and requires the two PDFs to agree byte
+for byte. On the reference platform (macOS on arm64) they must also equal the
+supplied \code{main.pdf}. On other platforms horizontal glyph positions may
+differ by less than half a point, and all other page content must agree.
+
+\paragraph{Correspondence with Lean.}
+In Lean 4.34.1, \code{AuditAllRC3.lean} counts 4281 module entries
+(4279 distinct names) in 35 modules, including the two import modules, and
+checks that every declaration depends only on \code{propext},
+\code{Classical.choice} and \code{Quot.sound}. The 17 \code{Rocket} modules
+retain the namespace of the base library for testing and Basu's criterion.
+The other 18 modules form \code{DetectionOrders}. All 35 modules pass
+\code{lake --wfail build} and independent kernel replay via
+\code{leanchecker -v --fresh DetectionOrders}.
+Table~\ref{tab:lean} lists selected declarations from the 17 content modules
+of \code{DetectionOrders} above the rule and four \code{Rocket} modules below
+it. In \code{CharacterFamily} and \code{AsymptoticUpper}, \code{false} means
+$+1$ in \eqref{eq:law} and \eqref{eq:packed}; in the finite witness modules
+the strings are literal bits.
+
+\begin{table}[!htbp]
+\centering
+\caption{Selected declarations from 35 modules (18 \texttt{DetectionOrders},
+17 \texttt{Rocket}) with 4281 module entries (4279 distinct names).}
+\label{tab:lean}
+\small
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.295\linewidth}>{\raggedright\arraybackslash}p{.67\linewidth}@{}}
+\toprule
+Module & Correspondence and selected declarations\\
+\midrule
+\code{CharacterFamily} &
+Theorem~\ref{th:profiles}. \code{card_alpha}, \code{card_profiles},
+\code{W_skew}, \code{W_bound}, \code{W_row_sum}, \code{sel_balanced},
+\code{tilted_law_exact}, \code{s1_four_cycle},
+\code{shared_channel_zero_score}.\\
+\code{LowerBound} &
+Theorem~\ref{th:size}, polynomial hypotheses. \code{blind_forces_div4},
+\code{strict_lower_bound}, \code{monomial_rigidity},
+\code{q1_impossible_q2}.\\
+\code{SharpLowerBound} &
+Conditional bounds in \eqref{eq:finitebounds}:
+\code{sharp_lower_bound_unrestricted_sq},
+\code{sharp_lower_bound_equal_diagonals_linear},
+and their real forms.\\
+\code{TenLetters}, \code{TenLettersAnalytic} &
+Exact analytic minimum $q_2=10$ (\code{q2_exact_ten}), \code{W10_model},
+\code{polynomial_iff_moments}, and \code{TenLettersAnalytic.profile_0_3} for \eqref{eq:mixed}.\\
+\code{AsymptoticUpper}, \code{Bridge} &
+\code{zero_sum_packing}, \code{krawtchouk_l1_bound}, \code{simultaneous},
+\code{q_s_tendsto}; proof of \code{Bridge.bridge} and unconditional
+\code{Bridge.q_s_strict} ($s\ge3$).\\
+\code{TenEqualDiag}, \code{Eighteen} &
+Exact small minima: \code{exact_two_poly}, \code{exact_two_eq},
+\code{exact_two_all_eq} ($q_2=q_2^{=}=q_2^{\mathrm{all}=}=10$) and
+\code{Eighteen.exact_three} ($q_3=18$).\\
+\code{EqualDiagonal}, \code{EqualDiagonalLower} &
+Definitions \code{q_s_eq}, \code{q_s_all_eq}, witness $W_{20}$,
+universal lower bound \code{q_s_eq_ge_two_pow_plus_four} ($s\ge3$),
+\code{exact_three_eq} ($q_3^{=}=20$), \code{strict_separation_three}.\\
+\code{ThirtyFourWitness}, \code{ThirtySixWitness} &
+Exact $s=4$ minima: \code{exact_four} ($q_4=34$),
+\code{strict_separation_four} ($34<36$),
+\code{exact_four_eq} ($q_4^{=}=36$), \code{exact_four_all_eq}.\\
+\code{SecondOrderCore}, \code{SecondOrderExact} &
+Exact unrestricted constant $1/(16\pi)$: \code{second_order_theta},
+\code{second_order_lower_sq} ($s\ge3$), \code{stage3_simultaneous}
+($s\ge1024$), \code{second_order_asymptotic},
+\code{second_order_exact_limit}.\\
+\code{EqualDiagonalExact} &
+Exact equal-diagonal constant $3/4$: \code{eq_diag_lower},
+\code{eq_diag_upper} ($s\ge1024$), \code{eq_diag_asymptotic},
+\code{all_eq_diag_asymptotic}, \code{eq_diag_exact_limit},
+\code{all_eq_diag_exact_limit}.\\
+\code{GcdBlindness} &
+Theorem~\ref{th:gcd}. \code{fullBlind_iff_level_counts},
+\code{gcd_necessity_and_min_support},
+\code{gcd_sufficiency_exact_support}, \code{exists_blind_iff},
+\code{prime_forbids_full_blindness}.\\
+\midrule
+\code{BasuCriterion}, \code{PoolSix} &
+\code{basu_criterion}, \code{blind_iff_moments}, \code{tilt_limit},
+\code{chi_limit}, \code{chi6}, \code{chi5}, \code{sign_revealed},
+\code{chi_limit_pool}, \code{eighth_root_pool}.\\
+\code{UniformRadius}, \code{UniformCorollaries} &
+Proposition~\ref{prop:annulus}: \code{from_two_coordinates},
+\code{uniform_ladder}, \code{uniform_rate} (numerator $4$),
+\code{ordered_six}, \code{pooled_six}, \code{ordered_five}.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Steps proved only on paper.}
+For Theorem~\ref{th:profiles} we identify the four contractions with
+derivatives up to normalization, read off the orders from
+$x\sim\theta/2$ and exclude all other profiles. The analytic interpretation of the polynomial minima
+\code{AsymptoticUpper.q_s} ($s\ge3$) and \code{EqualDiagonal.q_s_eq},
+\code{EqualDiagonal.q_s_all_eq} ($s\ge2$, including \code{exact_two_eq} and
+\code{exact_two_all_eq}; only unrestricted $q_2=10$ is proved analytically in
+\code{q2_exact_ten}) uses \eqref{eq:counts}--\eqref{eq:orders}.
+In Theorem~\ref{th:size}, combining \code{q1_impossible_q2} and
+\code{s1_four_cycle} gives $q_1=4$, clearing denominators applies
+\code{monomial_rigidity} to yield $4M$, and the elementary $3M$ construction
+as well as the explicit Table~\ref{tab:bounds} upper bounds for $5\le s\le8$
+are proved on paper and checked in Python for the tested sizes (while the exact small minima for
+$s=2,3,4$, $q_s^{=}\ge 2M+4$ for $s\ge3$, and both exact second-order constants
+$1/(16\pi)$ and $3/4$ are formally verified in Lean~4).
+For Theorem~\ref{th:gcd} the composite-alphabet minimum $2p^n$
+over nonconstant binary splits, the comparison with unconstrained
+$2^n$ support and the second-moment divisibility obstruction are
+paper arguments. In the six-letter example \code{sign_revealed}
+covers $t>0$ and symmetry gives $t<0$. In
+Proposition~\ref{prop:annulus} the general upper bound is
+\code{from_two_coordinates} (numerator $4$, vs.\ $3$ on paper),
+\code{uniform_rate} pairs both bounds for finite tilts, and the
+general lower bound is assembled on paper.
+Corollary~\ref{cor:risk} is entirely a paper result, including the
+Gaussian limit from local asymptotic normality (LAN) and the uniform power
+comparison. The finite-sample exception, the balanced-map censuses and the
+return-to-null example are checked outside Lean. The exclusion of $2M+2$ for
+$s\ge9$ is a paper argument outside the 35 modules.
+
+\paragraph{Availability.}
+The verification archive places \code{check_paper.py} beside \code{main.tex},
+the CSV witnesses in \code{data/}, and the Lean sources in \code{lean_bundle/}.
+The manifest \code{SHA256SUMS.txt} covers the paper, checker, data, and Lean
+sources. Code and Lean formalizations are licensed under MIT; manuscript text
+and data tables are licensed under CC~BY~4.0.\\
+Zenodo archive: \url{https://doi.org/10.5281/zenodo.25319812}\\
+GitHub release: \url{https://github.com/joangorting/ainders-detection-orders}
+
+\paragraph{AI assistance.}
+AI systems substantially assisted with proof exploration, combinatorial
+constructions and finite integer searches (including the $W_{10}^{=}$,
+$W_{18}$, $W_{20}$, $W_{34}$, $W_{36}$ witnesses, the $5\le s\le8$ packings,
+and both second-order asymptotic proofs), the Lean~4 formalizations across all
+35 modules, the Python verification scripts, literature checking and drafting.
+Anders Houlberg directed the project and takes responsibility for the
+mathematical claims, citations and final text.
+
+\bibliographystyle{abbrv}
+\bibliography{references}
+\end{document}
